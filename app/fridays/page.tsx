@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import JoinIncubator from "@/components/JoinIncubator";
 import Nav from "@/components/Nav";
@@ -64,7 +65,7 @@ export default function FridaysPage() {
             <h2 id="propose-title">
               Have an idea, a project, a prototype, or a problem?
             </h2>
-            <p>Bring it to the group. Choose a date. Bring what you have.</p>
+            <p>Presenting this spring? <Link href="/speak">Choose an open Friday.</Link> You can also propose a project below.</p>
           </div>
 
           <PitchForm />

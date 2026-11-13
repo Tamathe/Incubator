@@ -12,6 +12,7 @@ import {
   bookingDateFromIso,
   bookingHoldUntil,
   isFirstFriday,
+  springFridayPolicy,
   isFridayIso,
   validateBookableFriday,
 } from "@/lib/friday-booking";
@@ -77,7 +78,7 @@ export async function setFridayBooking(
     if (!scheduledFriday || !isFridayIso(scheduledFriday)) {
       redirect(`/admin/pitches?id=${id}&bookingError=Choose+a+Friday`);
     }
-    if (isFirstFriday(scheduledFriday)) {
+    if (isFirstFriday(scheduledFriday) && springFridayPolicy(scheduledFriday) !== "open") {
       redirect(
         `/admin/pitches?id=${id}&bookingError=The+first+Friday+is+reserved`,
       );

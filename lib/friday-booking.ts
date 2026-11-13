@@ -25,6 +25,20 @@ interface BookingRecord {
   bookingHoldUntil: Date | null;
 }
 
+// The spring speaker series uses individually approved teaching Fridays.
+export const SPRING_SPEAKER_DATES = [
+  "2027-01-15", "2027-01-22", "2027-01-29",
+  "2027-02-05", "2027-02-19", "2027-02-26",
+  "2027-03-05", "2027-03-12", "2027-03-26",
+  "2027-04-02", "2027-04-09", "2027-04-16", "2027-04-23",
+] as const;
+
+const springDates = new Set<string>(SPRING_SPEAKER_DATES);
+export function springFridayPolicy(date: string): "open" | "closed" | "outside" {
+  if (date < "2027-01-01" || date > "2027-05-07") return "outside";
+  return springDates.has(date) ? "open" : "closed";
+}
+
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 function isoToUtcDate(iso: string): Date | null {
@@ -139,7 +153,9 @@ export function validateBookableFriday(
   now: Date = new Date(),
 ): string | null {
   if (!isFridayIso(iso)) return "Choose a Friday.";
-  if (isFirstFriday(iso)) {
+  const spring = springFridayPolicy(iso);
+  if (spring === "closed") return "That Friday is outside the speaker schedule.";
+  if (spring === "outside" && isFirstFriday(iso)) {
     return "The first Friday of every month is reserved for the Incubator.";
   }
   if (!nextBookableFridaySeries(BOOKING_HORIZON_WEEKS, now).includes(iso)) {
@@ -165,7 +181,9 @@ export function buildFridaySlots(
 
   return nextBookableFridaySeries(weeks, now).map((date) => {
     const label = formatFridayLabel(date);
-    if (isFirstFriday(date)) {
+    const spring = springFridayPolicy(date);
+    if (spring === "closed") return { date, label, state: "unavailable", detail: "No speaker session" };
+    if (spring === "outside" && isFirstFriday(date)) {
       return {
         date,
         label,
@@ -213,8 +231,12 @@ export function buildFridaySlots(
 export async function loadFridaySlots(
   now: Date = new Date(),
   weeks = BOOKING_HORIZON_WEEKS,
+  requireDatabase = false,
 ): Promise<FridaySlot[]> {
-  if (!process.env.DATABASE_URL) return buildFridaySlots([], content.meetings, now, weeks);
+  if (!process.env.DATABASE_URL) {
+    if (requireDatabase) throw new Error("Availability is unavailable");
+    return buildFridaySlots([], content.meetings, now, weeks);
+  }
 
   try {
     const { prisma } = await import("@/lib/prisma");
@@ -243,6 +265,7 @@ export async function loadFridaySlots(
     );
     return buildFridaySlots(bookingRecords, content.meetings, now, weeks);
   } catch (error) {
+    if (requireDatabase) throw error;
     console.error("Friday booking availability failed", error);
     return buildFridaySlots([], content.meetings, now, weeks);
   }
