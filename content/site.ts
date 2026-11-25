@@ -734,6 +734,16 @@ export const content: SiteContent = {
       blurb:
         "A conversation about machine learning in food engineering. Akinbode's research includes infrared measurements for gluten detection.",
     },
+    {
+      date: "2027-03-12",
+      kind: "presentation",
+      durationMinutes: 50,
+      title: "AI in social work practice",
+      presenters: "Priscila Llamosa · UK College of Social Work",
+      presenterUrl: "https://www.linkedin.com/in/dr-llamosa-dsw-lcsw",
+      blurb:
+        "A conversation about using AI with clients in social work practice. Final title and session details to follow.",
+    },
   ],
 };
 
