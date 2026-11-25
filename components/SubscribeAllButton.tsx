@@ -9,7 +9,7 @@ import type { FridaySlot } from "@/lib/friday-booking";
 
 export default function SubscribeAllButton({ slots }: { slots: FridaySlot[] }) {
   function handleClick() {
-    const ics = buildIcsCalendar(fridaySlotsToIcsEvents(slots));
+    const ics = buildIcsCalendar(fridaySlotsToIcsEvents(slots.filter((slot) => slot.state === "booked"), slots.length));
     downloadIcs("aiincubator-fridays.ics", ics);
   }
 
@@ -19,3 +19,4 @@ export default function SubscribeAllButton({ slots }: { slots: FridaySlot[] }) {
     </button>
   );
 }
+

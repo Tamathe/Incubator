@@ -11,7 +11,7 @@ import {
 import AddToCalendarButton from "@/components/AddToCalendarButton";
 import SubscribeAllButton from "@/components/SubscribeAllButton";
 
-const HORIZON = 16;
+const HORIZON = 27;
 
 function fmtDate(iso: string) {
   const date = bookingDateFromIso(iso);
@@ -51,14 +51,22 @@ function EmptySlot({ slot }: { slot: FridaySlot }) {
 }
 
 export default async function UpcomingSessions() {
-  const slots = await loadFridaySlots(new Date(), HORIZON);
+  const slots = (await loadFridaySlots(new Date(), HORIZON)).filter(
+    (slot) => slot.date >= "2027-01-15" && slot.date <= "2027-04-23",
+  );
+  const openCount = slots.filter((slot) => slot.state === "available").length;
 
   return (
     <section className="section container" id="schedule">
-      <div className="section-head">
+      <div className="section-head" style={{ flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
         <h2 className="h1" style={{ maxWidth: "20ch" }}>
-          Coming up.
+          Spring 2027.
         </h2>
+        <p>Fridays, noon–12:50 p.m. Eastern · Microsoft Teams</p>
+        <p>
+          {openCount} open Fridays. <Link href="/speak">Choose a Friday to speak.</Link>
+        </p>
+        <p>Named sessions are booked. Speaker topics are working summaries.</p>
       </div>
 
       <div className="upcoming">
@@ -99,7 +107,11 @@ export default async function UpcomingSessions() {
                       {m.blurb && <div className="row-blurb">{m.blurb}</div>}
                       <div className="row-meta">
                         <span className="row-presenters">
-                          {m.presenters ?? ""}
+                          {m.presenterUrl ? (
+                            <a href={m.presenterUrl}>{m.presenters}</a>
+                          ) : (
+                            m.presenters ?? ""
+                          )}
                         </span>
                         {m.kind !== "cancelled" && (
                           <div className="row-actions">
@@ -127,3 +139,4 @@ export default async function UpcomingSessions() {
     </section>
   );
 }
+

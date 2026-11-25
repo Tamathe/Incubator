@@ -11,7 +11,7 @@ vi.mock("@/lib/prisma", () => ({
 }));
 vi.mock("@/lib/rate-limit", () => ({ checkRateLimit: () => true, getClientIp: () => "test" }));
 
-const speaker = { date: "2027-02-05", name: "Test Speaker", email: "test@example.org", topic: "An AI project" };
+const speaker = { date: "2027-03-05", name: "Test Speaker", email: "test@example.org", topic: "An AI project" };
 function reserve(data: typeof speaker) {
   return POST(new Request("http://localhost/api/speaker-signup", { method: "POST", body: JSON.stringify(data) }));
 }
@@ -26,16 +26,16 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); });
 
 describe("public spring speaker signup", () => {
-  it("lists each of the thirteen dates", async () => {
-    expect(await (await GET()).json()).toEqual({ dates: SPRING_SPEAKER_DATES });
+  it("lists the nine open dates and excludes the four published sessions", async () => {
+    expect(await (await GET()).json()).toEqual({ dates: SPRING_SPEAKER_DATES.slice(4) });
     expect(SPRING_SPEAKER_DATES).toHaveLength(13);
   });
   it("removes only the held or confirmed date, including across the project's other entry points", async () => {
     pitch.findMany.mockResolvedValue([
-      { scheduledFriday: new Date("2027-01-15"), bookingStatus: "confirmed", bookingHoldUntil: null },
-      { scheduledFriday: new Date("2027-01-22"), bookingStatus: "requested", bookingHoldUntil: new Date("2026-11-20") },
+      { scheduledFriday: new Date("2027-02-19"), bookingStatus: "confirmed", bookingHoldUntil: null },
+      { scheduledFriday: new Date("2027-02-26"), bookingStatus: "requested", bookingHoldUntil: new Date("2026-11-20") },
     ]);
-    expect(await (await GET()).json()).toEqual({ dates: SPRING_SPEAKER_DATES.slice(2) });
+    expect(await (await GET()).json()).toEqual({ dates: SPRING_SPEAKER_DATES.slice(6) });
   });
   it("never advertises availability on storage failure", async () => {
     pitch.findMany.mockRejectedValue(new Error("private error"));
@@ -56,14 +56,19 @@ describe("public spring speaker signup", () => {
     expect((await reserve(speaker)).status).toBe(200);
     expect(pitch.findFirst.mock.calls[0][0].where).toMatchObject({ scheduledFriday: new Date(speaker.date), submitterEmail: speaker.email, problem: speaker.topic });
   });
+  it.each(["2027-01-15", "2027-01-22", "2027-01-29", "2027-02-05"])("protects published session %s", async date => {
+    expect((await reserve({ ...speaker, date })).status).toBe(409);
+    expect(pitch.create).not.toHaveBeenCalled();
+  });
   it.each(["2027-01-08", "2027-02-12", "2027-03-19", "2027-04-30", "2027-05-07"])("rejects excluded Friday %s", async date => {
     expect((await reserve({ ...speaker, date })).status).toBe(409);
     expect(pitch.create).not.toHaveBeenCalled();
   });
   it("validates contact details and closes past sessions at noon Eastern", async () => {
     expect((await reserve({ ...speaker, email: "invalid" })).status).toBe(400);
-    vi.setSystemTime(new Date("2027-02-05T17:00:00Z"));
+    vi.setSystemTime(new Date("2027-03-05T17:00:00Z"));
     expect((await reserve(speaker)).status).toBe(409);
     expect(pitch.create).not.toHaveBeenCalled();
   });
 });
+

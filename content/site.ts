@@ -195,6 +195,8 @@ export interface MeetingSession {
   blurb?: string;
   /** Freeform presenters line, e.g. "Bernard / Bailey". */
   presenters?: string;
+  /** Optional public profile or work page for the presenter. */
+  presenterUrl?: string;
   /** Optional link to projects[] by id. */
   projectId?: string;
   /** Optional dedicated public page for session details and the recording. */
@@ -693,5 +695,45 @@ export const content: SiteContent = {
       blurb:
         "We’ll organize instructions, source files, and examples so AI can pick up where you left off instead of making you explain the project again.",
     },
+    {
+      date: "2027-01-15",
+      kind: "roundtable",
+      durationMinutes: 50,
+      title: "Spring kickoff and project updates",
+      presenters: "AI Incubator",
+      blurb:
+        "Regroup for the spring, share what you are working on, and brainstorm with the group. Bring an idea, a project update, or a question.",
+    },
+    {
+      date: "2027-01-22",
+      kind: "presentation",
+      durationMinutes: 50,
+      title: "The day-to-day realities of AI in a small design practice",
+      presenters: "Jesse Voigt · UK School of Architecture and Studio Jesse James",
+      presenterUrl: "https://studiojessejames.com/",
+      blurb:
+        "Jesse will discuss AI in professional practice and design studio work, including the Applied Robotics Lab, where it helps, and where human intervention is still needed.",
+    },
+    {
+      date: "2027-01-29",
+      kind: "presentation",
+      durationMinutes: 50,
+      title: "AI role-play and feedback in teaching",
+      presenters: "Jeff Cain · UK College of Pharmacy",
+      presenterUrl: "https://www.linkedin.com/in/drjeffcain",
+      blurb:
+        "Jeff will discuss using AI to practice difficult workplace conversations, with time for the teaching rationale behind the approach.",
+    },
+    {
+      date: "2027-02-05",
+      kind: "presentation",
+      durationMinutes: 50,
+      title: "Machine learning in food engineering",
+      presenters: "Akinbode Adedeji · UK Biosystems and Agricultural Engineering",
+      presenterUrl: "https://www.linkedin.com/in/akinbode-adedeji-phd-mba-cfsn-7a30912",
+      blurb:
+        "A conversation about machine learning in food engineering. Akinbode's research includes infrared measurements for gluten detection.",
+    },
   ],
 };
+
