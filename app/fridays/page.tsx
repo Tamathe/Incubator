@@ -56,6 +56,10 @@ export default function FridaysPage() {
           </figure>
         </header>
 
+        <div className={styles.calendar}>
+          <UpcomingSessions />
+        </div>
+
         <section
           className={`container ${styles.proposeSection}`}
           id="propose"
@@ -71,12 +75,10 @@ export default function FridaysPage() {
           <PitchForm />
         </section>
 
-        <div className={styles.calendar}>
-          <UpcomingSessions />
-        </div>
       </main>
 
       <Footer />
     </>
   );
 }
+
