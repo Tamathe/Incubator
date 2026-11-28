@@ -26,16 +26,16 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); });
 
 describe("public spring speaker signup", () => {
-  it("lists the eight open dates and excludes the five published sessions", async () => {
-    expect(await (await GET()).json()).toEqual({ dates: SPRING_SPEAKER_DATES.slice(4).filter(date => date !== "2027-03-12") });
+  it("lists the seven open dates and excludes the six published sessions", async () => {
+    expect(await (await GET()).json()).toEqual({ dates: SPRING_SPEAKER_DATES.slice(5).filter(date => date !== "2027-03-12") });
     expect(SPRING_SPEAKER_DATES).toHaveLength(13);
   });
   it("removes only the held or confirmed date, including across the project's other entry points", async () => {
     pitch.findMany.mockResolvedValue([
-      { scheduledFriday: new Date("2027-02-19"), bookingStatus: "confirmed", bookingHoldUntil: null },
+      { scheduledFriday: new Date("2027-03-26"), bookingStatus: "confirmed", bookingHoldUntil: null },
       { scheduledFriday: new Date("2027-02-26"), bookingStatus: "requested", bookingHoldUntil: new Date("2026-11-20") },
     ]);
-    expect(await (await GET()).json()).toEqual({ dates: SPRING_SPEAKER_DATES.slice(6).filter(date => date !== "2027-03-12") });
+    expect(await (await GET()).json()).toEqual({ dates: SPRING_SPEAKER_DATES.slice(6).filter(date => !["2027-03-12", "2027-03-26"].includes(date)) });
   });
   it("never advertises availability on storage failure", async () => {
     pitch.findMany.mockRejectedValue(new Error("private error"));
@@ -56,7 +56,7 @@ describe("public spring speaker signup", () => {
     expect((await reserve(speaker)).status).toBe(200);
     expect(pitch.findFirst.mock.calls[0][0].where).toMatchObject({ scheduledFriday: new Date(speaker.date), submitterEmail: speaker.email, problem: speaker.topic });
   });
-  it.each(["2027-01-15", "2027-01-22", "2027-01-29", "2027-02-05", "2027-03-12"])("protects published session %s", async date => {
+  it.each(["2027-01-15", "2027-01-22", "2027-01-29", "2027-02-05", "2027-02-19", "2027-03-12"])("protects published session %s", async date => {
     expect((await reserve({ ...speaker, date })).status).toBe(409);
     expect(pitch.create).not.toHaveBeenCalled();
   });

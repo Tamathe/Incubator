@@ -735,6 +735,16 @@ export const content: SiteContent = {
         "A conversation about machine learning in food engineering. Akinbode's research includes infrared measurements for gluten detection.",
     },
     {
+      date: "2027-02-19",
+      kind: "presentation",
+      durationMinutes: 50,
+      title: "Alzheimer's research and AI in everyday work",
+      presenters: "Hady Sabra · UK Sanders-Brown Center on Aging",
+      presenterUrl: "https://medicine.uky.edu/centers/sbcoa/users/hwsa223",
+      blurb:
+        "Hady will discuss his Alzheimer's research at UK and how he uses AI across his work. Final title and session details to follow.",
+    },
+    {
       date: "2027-03-12",
       kind: "presentation",
       durationMinutes: 50,
