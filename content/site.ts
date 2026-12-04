@@ -708,7 +708,7 @@ export const content: SiteContent = {
       date: "2027-01-22",
       kind: "presentation",
       durationMinutes: 50,
-      title: "The day-to-day realities of AI in a small design practice",
+      title: "AI in Architecture, Robotics, and Small Practices",
       presenters: "Jesse Voigt · UK School of Architecture and Studio Jesse James",
       presenterUrl: "https://studiojessejames.com/",
       blurb:
@@ -745,6 +745,23 @@ export const content: SiteContent = {
         "Hady will discuss his Alzheimer's research at UK and how he uses AI across his work. Final title and session details to follow.",
     },
     {
+      date: "2027-02-26",
+      kind: "presentation",
+      durationMinutes: 50,
+      title: "Simulation & clinical education",
+      presenters: "Jon Bronner & Ryan Hunton",
+      blurb: "A joint session on simulation and clinical education. Final title and session details to follow.",
+    },
+    {
+      date: "2027-03-05",
+      kind: "roundtable",
+      durationMinutes: 50,
+      title: "AI in cancer research & drug discovery",
+      presenters: "Sally Ellingson · UK Cancer Research Informatics",
+      presenterUrl: "https://medicine.uky.edu/departments/internalmedicine/users/sel228",
+      blurb: "A guided conversation about Sally's work in AI, cancer research and drug discovery.",
+    },
+    {
       date: "2027-03-12",
       kind: "presentation",
       durationMinutes: 50,
@@ -754,6 +771,32 @@ export const content: SiteContent = {
       blurb:
         "A conversation about using AI with clients in social work practice. Final title and session details to follow.",
     },
+    {
+      date: "2027-04-02",
+      kind: "presentation",
+      durationMinutes: 50,
+      title: "AI in Teaching Global Finance",
+      presenters: "Shane Hadden · UK Gatton College of Business and Economics",
+      presenterUrl: "https://gatton.uky.edu/people/shane-hadden",
+      blurb: "Shane will share how he uses AI in teaching global finance.",
+    },
+    {
+      date: "2027-04-09",
+      kind: "presentation",
+      durationMinutes: 50,
+      title: "Rural Health Connected Care Platform",
+      presenters: "Ana Bastos de Carvalho · UK Ophthalmology and Visual Sciences",
+      presenterUrl: "https://ukhealthcare.uky.edu/doctors/ana-bastos-de-carvalho",
+      blurb:
+        "Ana will present the Rural Health Connected Care Platform.",
+    },
+    {
+      date: "2027-04-16",
+      kind: "presentation",
+      durationMinutes: 50,
+      title: "AI in teaching future healthcare administrators",
+      presenters: "Sarah Kercsmar, Brittani Moberly & Katherine Woods · UK College of Health Sciences",
+      blurb: "A group session on AI in teaching future healthcare administrators. Final title and session details to follow.",
+    },
   ],
 };
-
