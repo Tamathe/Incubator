@@ -66,3 +66,14 @@ describe("Friday booking rules", () => {
     expect(formatFridayLabel("2026-08-14")).toBe("Friday, August 14, 2026");
   });
 });
+
+describe("spring-only speaker availability", () => {
+  it("excludes winter break, skipped weeks, and unannounced dates", () => {
+    const beforeBreak = new Date("2026-12-14T15:00:00Z");
+    for (const day of ["2026-12-18", "2026-12-25", "2027-02-12", "2027-03-19", "2027-05-14"]) {
+      expect(validateBookableFriday(day, beforeBreak)).toBeTruthy();
+    }
+    expect(buildFridaySlots([], undefined, beforeBreak).filter(s => s.state === "available").map(s => s.date))
+      .toEqual(["2027-03-26", "2027-04-23"]);
+  });
+});

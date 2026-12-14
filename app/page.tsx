@@ -1,19 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
-import CommercialPlayer from "@/components/CommercialPlayer";
+import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import ForbesFeature from "@/components/ForbesFeature";
 import JoinIncubator from "@/components/JoinIncubator";
-import Logo from "@/components/Logo";
 import Nav from "@/components/Nav";
 import StoryChapter from "@/components/StoryChapter";
-import { content } from "@/content/site";
+import OpenStudio from "@/components/studio/OpenStudio";
+import StudentReel from "@/components/studio/StudentReel";
+import styles from "@/components/studio/Studio.module.css";
+import { nextFridayIndex, studioFridays } from "@/lib/studio";
+import { projectQuestions } from "@/content/project-questions";
+import { studentVideos } from "@/content/student-videos";
+
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const FEATURED_STORIES = [
   {
-    id: "ky-ahead",
-    image: "/media/research/ky-ahead-kentucky.svg",
-    imageAlt: "Accurate Kentucky silhouette for the KY-AHEAD cancer-screening project",
+    id: "virtual-clinic",
+    image: "/media/research/virtual-clinic-concept.png",
+    imageAlt: "Concept illustration for the Virtual Clinic project",
   },
   {
     id: "dr-retinopathy-rural-ky",
@@ -31,156 +41,80 @@ const STUDENT_STORIES = [
   {
     id: "philanthropy-outreach-site",
     chapterId: "chaelyn-build",
-    side: "right",
-    variant: "standard",
-    title: "Philanthropy outreach site",
-    body:
-      "Chaelyn McGuire built a site that helps her sorority organize outreach and raise money for survivors of domestic abuse. Her work is featured in Microsoft’s “Creating an AI Future for Kentucky.”",
-    video: "/media/studio-reel/03-chaelyn.mp4",
-    poster: "/media/studio-reel/03-chaelyn.jpg",
+    title: "Chaelyn built a site for her sorority.",
+    body: "Chaelyn McGuire wanted a way to organize outreach and raise money for survivors of domestic abuse. She built a website to help her sorority do both.",
+    media: "/media/studio-reel/03-chaelyn",
+  },
+  {
+    id: "student-demo",
+    chapterId: "andrew-demo",
+    title: "How do you show someone what a drone can do?",
+    body: "Andrew Peng brought one to a campus showcase. Here’s a look at his demo.",
+    media: "/media/story/10-andrew-peng-drone-demo",
   },
   {
     id: "socratic-tutor",
     chapterId: "hunter-tutor",
-    side: "left",
-    variant: "proof",
-    title: "Socratic Tutor",
-    body:
-      "Hunter Colson, Matthew Bernard, and Alex Dripchak built a tutor that asks students to explain their reasoning. Their work is featured in Microsoft’s “Creating an AI Future for Kentucky.”",
-    video: "/media/studio-reel/05-hunter.mp4",
-    poster: "/media/studio-reel/05-hunter.jpg",
+    title: "A tutor that asks you to explain.",
+    body: "Hunter Colson, Matthew Bernard and Alex Dripchak built the Socratic Tutor. It answers a student’s question with another question to get them talking through their reasoning.",
+    media: "/media/studio-reel/05-hunter",
   },
   {
     id: "vibe-coding-workshop",
     chapterId: "alex-workshop",
-    side: "right",
-    variant: "proof",
-    title: "Agentic Engineering with Alex Dripchak",
-    body:
-      "Alex runs through a live demonstration of Agentic coding tools that UK students have access to.",
-    video: "/media/story/07-alex-vibecoding.mp4",
-    poster: "/media/story/07-alex-vibecoding.jpg",
+    title: "Watch Alex code with AI.",
+    body: "In this recorded workshop, Alex Dripchak shows how he uses AI to write and test code.",
+    media: "/media/story/07-alex-vibecoding",
   },
 ] as const;
 
 function getFeaturedStories() {
   return FEATURED_STORIES.flatMap((story) => {
-    const project = content.projects.find((item) => item.id === story.id);
+    const project = projectQuestions.find((item) => item.id === story.id);
     return project ? [{ story, project }] : [];
   });
 }
 
-function getStudentStoryLink(id: string) {
-  const item = content.studentWork.find((work) => work.id === id);
-  if (!item?.videoUrl) return undefined;
-
-  return {
-    href: item.videoUrl,
-    label: item.videoLabel ?? "Watch the video",
-    external: true,
-  };
-}
-
 export default function HomePage() {
   const featured = getFeaturedStories();
-  const studentStories = STUDENT_STORIES;
-
   return (
     <>
-      <Nav active="overview" tone="overlay" />
-
+      <Nav active="overview" />
       <main className="studio-home">
-        <header className="studio-hero" id="about">
-          <div className="studio-hero-visual">
-            <Image
-              src="/media/incubator-primary.jpg"
-              alt="Students, faculty, and staff from the UK AI Incubator gathered at a campus event"
-              fill
-              priority
-              sizes="100vw"
-              className="studio-hero-photo"
-            />
-            <div className="studio-hero-shade" />
-          </div>
+        <OpenStudio events={studioFridays} nextIndex={nextFridayIndex(new Date())}>
+          <StudentReel />
+        </OpenStudio>
 
-          <div className="studio-hero-content">
-            <div className="studio-hero-brand">
-              <Logo
-                alt="AI Incubator at the University of Kentucky"
-                className="studio-hero-logo"
-                src="/ai-at-uk-incubator-logo.png"
-              />
-
-              <div className="studio-hero-join" id="join">
-                <p>Get the Friday link and schedule</p>
-                <JoinIncubator />
-              </div>
-            </div>
-
-            <div className="studio-hero-message">
-              <h1>Learn AI by working on something real.</h1>
-              <p className="studio-hero-deck">
-                The AI Incubator is a group of students, faculty, and staff who
-                meet once a week to solve problems with AI.
-              </p>
-            </div>
-          </div>
-        </header>
-
-        <StoryChapter
-          id="fridays"
-          side="right"
-          variant="anchor"
-          title="Meet people across campus"
-          body="to share strategies, pitch ambitious ideas, and test new tools."
-          video="/media/story/02-student-demo.mp4"
-          poster="/media/story/02-student-demo.jpg"
-        >
-          <CommercialPlayer />
-        </StoryChapter>
-
-        <ForbesFeature />
-
-        <section
-          className="studio-student-work studio-student-work-sequenced"
-          aria-labelledby="student-work-title"
-        >
-          <StoryChapter
-            id="student-work"
-            side="left"
-            variant="anchor"
-            title="Students are building solutions"
-            body="Founding their own startups, leading national discussions, and taking on real-life projects."
-            video="/media/story/10-andrew-peng-drone-demo.mp4"
-            poster="/media/story/10-andrew-peng-drone-demo.jpg"
-            primaryLink={{
-              href: "/fridays#propose",
-              label: "Bring your work to the group",
-            }}
-          />
-
-          <div className="studio-student-work-stories">
-            {studentStories.map((story) => (
+        <section id="student-work" aria-label="Student work" className="studio-student-work-stories">
+          {STUDENT_STORIES.map((story, index) => {
+            const work = studentVideos.find((item) => item.id === story.id);
+            return (
               <StoryChapter
                 id={story.chapterId}
                 key={story.id}
-                side={story.side}
-                variant={story.variant}
+                side={index % 2 ? "right" : "left"}
+                variant="proof"
                 title={story.title}
-                body={"body" in story ? story.body : undefined}
-                video={story.video}
-                poster={story.poster}
-                focus={story.id === "philanthropy-outreach-site" ? "46% center" : undefined}
-                primaryLink={getStudentStoryLink(story.id)}
+                body={story.body}
+                sourceCredit={work?.videoCredit ?? "Student work"}
+                video={story.media + ".mp4"}
+                poster={story.media + ".jpg"}
+                primaryLink={work?.videoUrl ? {
+                  href: work.videoUrl,
+                  label: (work.videoLabel ?? "Watch on YouTube") + (work.videoDuration ? " (" + work.videoDuration + ")" : ""),
+                  external: true,
+                } : { href: "/fridays#interest", label: "Share what you’re working on" }}
               />
-            ))}
-          </div>
+            );
+          })}
         </section>
+
+        <ForbesFeature />
 
         <section className="studio-builds" id="work" aria-labelledby="builds-title">
           <div className="studio-shell studio-builds-intro">
             <div>
-              <h2 id="builds-title">Current projects</h2>
+              <h2 id="builds-title">Questions from past projects</h2>
             </div>
           </div>
 
@@ -201,7 +135,7 @@ export default function HomePage() {
                 </figure>
 
                 <div className="studio-research-copy">
-                  <h3>{project.name}</h3>
+                  <h3><Link href={`/projects#${project.id}`}>{project.name}</Link></h3>
                   <p className="studio-research-question">{project.question}</p>
                 </div>
               </article>
@@ -210,7 +144,7 @@ export default function HomePage() {
 
           <div className="studio-shell studio-portfolio-link">
             <Link href="/projects">
-              See all projects <span aria-hidden="true">-&gt;</span>
+              Explore the projects <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
@@ -220,12 +154,15 @@ export default function HomePage() {
           side="left"
           tone="final"
           variant="anchor"
-          title="Join the Incubator"
-          body="We meet Fridays at noon on Microsoft Teams. Students, faculty, staff, researchers, and community partners are all welcome."
+          title="Come to a Friday."
+          body="Bring something you’re working on, ask a question or just listen. Sign up for the Teams link and session updates."
           video="/media/story/01-student-presenter.mp4"
           poster="/media/story/01-student-presenter.jpg"
-          primaryLink={{ href: "/fridays#join", label: "Join the Incubator" }}
-        />
+        >
+          <div className={styles.signup} id="join">
+            <JoinIncubator />
+          </div>
+        </StoryChapter>
       </main>
 
       <Footer />

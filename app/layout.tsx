@@ -8,12 +8,19 @@ export const metadata: Metadata = {
   title: "AI Incubator at UK | Learn by Building Together",
   description:
     "A Friday community where UK students, faculty, and staff learn what AI can and cannot do by working on real problems together.",
+  icons: {
+    icon: {
+      url: "/ai-at-uk-incubator-logo-favicon.png",
+      type: "image/png",
+    },
+  },
   openGraph: {
     title: "The AI Incubator at UK",
     description:
       "Come learn what AI can and cannot do by working on real problems with people across UK.",
     type: "website",
     siteName: "AI Incubator @ University of Kentucky",
+    url: "/",
     images: [
       {
         url: "/media/incubator-commercial-poster.jpg",
@@ -55,7 +62,6 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark" data-accent="blue" data-density="default">
       <head>
-        <link rel="icon" type="image/png" href="/ai-at-uk-incubator-logo.png" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>{children}</body>

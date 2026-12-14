@@ -1027,7 +1027,7 @@ footer {
   gap: 32px;
   margin-bottom: 56px;
 }
-.foot-grid h4 {
+.foot-grid h2 {
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
@@ -4142,10 +4142,14 @@ footer {
   height: 76px;
   max-width: 100%;
 }
-.foot-grid h4 { color: #82b3ff; }
+.foot-grid h2 { color: #82b3ff; }
 .foot-grid a { color: rgba(255, 255, 255, 0.58); }
 .foot-grid a:hover { color: #ffffff; }
-.foot-bottom { color: rgba(255, 255, 255, 0.38); }
+.foot-grid a:focus-visible {
+  outline: 3px solid #8edb3f;
+  outline-offset: 4px;
+}
+.foot-bottom { color: rgba(255, 255, 255, 0.58); }
 .cta-banner { border-radius: 2px; background: #0b4db7; color: #ffffff; }
 
 @media (max-width: 1000px) {
@@ -4760,7 +4764,7 @@ a.studio-student-work-card:hover .studio-student-work-watch {
     display: grid;
     gap: 26px;
     align-content: start;
-    padding: 44px 22px 48px;
+    padding: 28px 22px 40px;
   }
   .studio-hero h1 { font-size: 46px; }
   .studio-hero-deck { margin-top: 18px; font-size: 20px; }
@@ -5020,7 +5024,7 @@ a.studio-student-work-card:hover .studio-student-work-watch {
 }
 .studio-forbes-feature-source time {
   margin-top: 12px;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.76);
 }
 .studio-forbes-feature-copy h2 {
   max-width: 20ch;
@@ -5057,7 +5061,7 @@ a.studio-student-work-card:hover .studio-student-work-watch {
 .studio-forbes-feature-copy blockquote cite {
   display: block;
   margin-top: 18px;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.76);
   font: 600 11px/1.4 var(--mono);
   font-style: normal;
   letter-spacing: 0.08em;
@@ -5350,6 +5354,16 @@ a.studio-student-work-card:hover .studio-student-work-watch {
   color: rgba(255, 255, 255, 0.64);
 }
 
+.studio-film-note {
+  margin: 0;
+  padding: 16px 60px 16px 20px;
+  background: #111;
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.studio-film-note a { color: #91baff; text-decoration: underline; }
+
 .community-reassurance {
   padding-top: 34px;
   padding-bottom: 34px;
@@ -5459,7 +5473,7 @@ a.studio-student-work-card:hover .studio-student-work-watch {
 
 .join-incubator-note {
   margin: 12px 0 0;
-  color: rgba(255, 255, 255, 0.46);
+  color: rgba(255, 255, 255, 0.62);
   font-size: 13px;
 }
 

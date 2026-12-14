@@ -11,25 +11,33 @@ export default function Footer() {
               className="nav-brand"
               href="/"
               style={{ marginBottom: 14 }}
-              aria-label="AI Incubator at the University of Kentucky home"
+              aria-label="AI Incubator home"
             >
-              <Logo alt="" className="footer-logo" src="/ai-at-uk-incubator-logo.png" />
+              <Logo
+                alt=""
+                className="footer-logo"
+                src="/ai-at-uk-incubator-logo.png"
+                sizes="186px"
+              />
             </Link>
           </div>
           <div>
-            <h4>Explore</h4>
+            <h2>Explore</h2>
             <ul>
-              <li><Link href="/#work">Featured work</Link></li>
+              <li><Link href="/#work">Project questions</Link></li>
               <li><Link href="/projects">Projects</Link></li>
               <li><Link href="/fridays">Fridays</Link></li>
+              <li><Link href="/sessions">Sessions</Link></li>
               <li><Link href="/fridays#join">Join the Incubator</Link></li>
-              <li><Link href="/fridays#propose">Propose something</Link></li>
+              <li><Link href="/fridays#interest">Bring a question</Link></li>
+              <li><Link href="/speak">Speak on a Friday</Link></li>
+              <li><Link href="/privacy">Privacy and contact</Link></li>
             </ul>
           </div>
         </div>
         <div className="foot-bottom">
           <span>
-            &copy; {new Date().getFullYear()} AI Incubator, University of Kentucky
+            &copy; {new Date().getFullYear()} AI@UK Incubator · An independent community of UK students, faculty and staff
           </span>
         </div>
       </div>

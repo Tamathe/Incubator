@@ -16,6 +16,7 @@ export default function CommercialPlayer() {
 
     previousOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    window.dispatchEvent(new CustomEvent("ai-incubator:story-video-play", { detail: "film" }));
     if (!dialog.open) dialog.showModal();
 
     video.currentTime = 0;
@@ -54,7 +55,7 @@ export default function CommercialPlayer() {
         onClick={openCommercial}
         aria-label="Watch the AI Incubator video with sound"
       >
-        <span>Find out more</span>
+        <span>Watch the Incubator film (58 sec)</span>
       </button>
 
       <dialog
@@ -66,6 +67,7 @@ export default function CommercialPlayer() {
         <h2 id="commercial-title" className="studio-visually-hidden">
           AI Incubator film
         </h2>
+        <p className="studio-film-note">From the Incubator showcase. <a href="/fridays">See the current schedule</a>. <a href="/media/incubator-commercial-transcript.txt">Read the transcript</a>.</p>
         <button
           type="button"
           className="studio-commercial-close"
@@ -84,6 +86,7 @@ export default function CommercialPlayer() {
             poster="/media/incubator-commercial-poster.jpg"
           >
             <source src="/media/incubator-commercial.mp4" type="video/mp4" />
+            <track kind="captions" src="/media/incubator-commercial.vtt" srcLang="en" label="English" default />
           </video>
         </div>
       </dialog>

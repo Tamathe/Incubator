@@ -1,5 +1,10 @@
-import type { MeetingSession } from "@/content/site";
-import { content } from "@/content/site";
+import { fridaySeries } from "@/content/fridays";
+
+type SlotMeeting = { date: string; title: string; kind: string };
+const announcedFridays: SlotMeeting[] = [
+  { ...fridaySeries.kickoff, kind: "roundtable" },
+  ...fridaySeries.sessions,
+];
 
 export const BOOKING_TIME_ZONE = "America/New_York";
 export const BOOKING_HORIZON_WEEKS = 27;
@@ -35,7 +40,8 @@ export const SPRING_SPEAKER_DATES = [
 
 const springDates = new Set<string>(SPRING_SPEAKER_DATES);
 export function springFridayPolicy(date: string): "open" | "closed" | "outside" {
-  if (date < "2027-01-01" || date > "2027-05-07") return "outside";
+  // After the fall series, only explicitly announced speaker dates may be booked.
+  if (date < "2026-10-01") return "outside";
   return springDates.has(date) ? "open" : "closed";
 }
 
@@ -106,8 +112,7 @@ export function nextBookableFridaySeries(
   let daysUntilFriday = (5 - today.getUTCDay() + 7) % 7;
   if (
     daysUntilFriday === 0 &&
-    (parts.hour > content.session.hour ||
-      (parts.hour === content.session.hour && parts.minute >= content.session.minute))
+    parts.hour >= 12
   ) {
     daysUntilFriday = 7;
   }
@@ -161,14 +166,14 @@ export function validateBookableFriday(
   if (!nextBookableFridaySeries(BOOKING_HORIZON_WEEKS, now).includes(iso)) {
     return "Choose a Friday within the current booking window.";
   }
-  const meetings = content.meetings.filter((meeting) => meeting.date === iso);
+  const meetings = announcedFridays.filter((meeting) => meeting.date === iso);
   if (meetings.length > 0) return "That Friday is already on the calendar.";
   return null;
 }
 
 export function buildFridaySlots(
   bookings: BookingRecord[],
-  meetings: MeetingSession[] = content.meetings,
+  meetings: SlotMeeting[] = announcedFridays,
   now: Date = new Date(),
   weeks = BOOKING_HORIZON_WEEKS,
 ): FridaySlot[] {
@@ -235,7 +240,7 @@ export async function loadFridaySlots(
 ): Promise<FridaySlot[]> {
   if (!process.env.DATABASE_URL) {
     if (requireDatabase) throw new Error("Availability is unavailable");
-    return buildFridaySlots([], content.meetings, now, weeks);
+    return buildFridaySlots([], announcedFridays, now, weeks);
   }
 
   try {
@@ -263,11 +268,11 @@ export async function loadFridaySlots(
         ? [{ ...booking, scheduledFriday: booking.scheduledFriday }]
         : [],
     );
-    return buildFridaySlots(bookingRecords, content.meetings, now, weeks);
+    return buildFridaySlots(bookingRecords, announcedFridays, now, weeks);
   } catch (error) {
     if (requireDatabase) throw error;
     console.error("Friday booking availability failed", error);
-    return buildFridaySlots([], content.meetings, now, weeks);
+    return buildFridaySlots([], announcedFridays, now, weeks);
   }
 }
 

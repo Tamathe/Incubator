@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { buildIcsCalendar, downloadIcs } from "@/lib/calendar";
+import { buildIcsCalendar, downloadIcs } from "@/lib/ics";
 import styles from "./speaker.module.css";
 
 const month = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "long" });
@@ -96,7 +96,7 @@ export default function SpeakerSignup() {
       <label>Your name<input name="name" autoComplete="name" maxLength={200} required /></label>
       <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
       <label className={styles.wide}>Working talk topic<input name="topic" maxLength={300} required /></label>
-      <p className={styles.wide}>Presenting together? One person can reserve the date for the team.</p>
+      <p className={styles.wide}>Your name, email and topic go to the organizers. Please leave out confidential information.</p>
       {notice && <p role="alert" className={styles.wide}>{notice}</p>}
       <button className="btn primary" type="submit" disabled={!date || pending}>{pending ? "Reserving…" : date ? "Reserve " + fullDate.format(asDate(date)) : "Reserve my Friday"}</button>
     </fieldset>

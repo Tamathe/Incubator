@@ -52,49 +52,55 @@ export default function JoinIncubator() {
         <span aria-hidden="true">&#10003;</span>
         <div>
           <strong>You&apos;re in.</strong>
-          <p>We&apos;ll send you the link, schedule, and ways to get involved.</p>
+          <p><a href="/fridays#schedule">Pick a Friday</a> and add it to your calendar.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <form className="join-incubator-action" onSubmit={join}>
-      <label className="sr-only" htmlFor="join-incubator-email">
-        Email address
-      </label>
-      <input
-        id="join-incubator-email"
-        type="email"
-        name="email"
-        autoComplete="email"
-        placeholder="you@uky.edu"
-        required
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
-        disabled={state.kind === "sending"}
-      />
-      <input
-        type="text"
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="form-honeypot"
-      />
-      <button
-        className="studio-button studio-button-primary"
-        type="submit"
-        disabled={state.kind === "sending"}
-      >
-        {state.kind === "sending" ? "Joining..." : "Join the Incubator ->"}
-      </button>
-      {state.kind === "error" && (
-        <p className="join-incubator-error" role="alert">
-          We couldn&apos;t add you just now. {" "}
-          <a href={state.mailtoHref}>Email us instead</a>.
-        </p>
-      )}
-    </form>
+    <>
+      <form className="join-incubator-action" onSubmit={join}>
+        <label className="sr-only" htmlFor="join-incubator-email">
+          Email address
+        </label>
+        <input
+          id="join-incubator-email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          aria-describedby="join-incubator-note"
+          required
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          disabled={state.kind === "sending"}
+        />
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="form-honeypot"
+        />
+        <button
+          className="studio-button studio-button-primary"
+          type="submit"
+          disabled={state.kind === "sending"}
+        >
+          {state.kind === "sending" ? "Joining..." : "Join the Incubator"}
+        </button>
+        {state.kind === "error" && (
+          <p className="join-incubator-error" role="alert">
+            We couldn&apos;t add you just now. {" "}
+            <a href={state.mailtoHref}>Email us instead</a>.
+          </p>
+        )}
+      </form>
+      <p className="join-incubator-note" id="join-incubator-note">
+        You’ll get Incubator news and the Friday meeting link. Fridays run from noon to 12:50 p.m. Eastern. <a href="/privacy">Privacy and contact</a>. To stop updates, <a href="mailto:incubator@uky.edu?subject=Stop%20Incubator%20updates">email the organizers</a>.
+      </p>
+    </>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const PLAY_EVENT = "ai-incubator:story-video-play";
@@ -28,7 +27,7 @@ export default function StoryVideo({
   const [isActive, setIsActive] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -55,7 +54,7 @@ export default function StoryVideo({
 
     const activeObserver = new IntersectionObserver(
       ([entry]) => setIsActive(entry.isIntersecting && entry.intersectionRatio >= 0.45),
-      { rootMargin: "-12% 0px -12% 0px", threshold: [0, 0.45, 0.7] },
+      { rootMargin: "-36px 0px", threshold: [0, 0.45, 0.7] },
     );
 
     loadObserver.observe(figure);
@@ -129,7 +128,7 @@ export default function StoryVideo({
       return;
     }
 
-    setUserPaused(false);
+    if (!prefersReducedMotion && !withSound) setUserPaused(false);
     window.dispatchEvent(new CustomEvent<string>(PLAY_EVENT, { detail: id }));
 
     try {
@@ -146,34 +145,23 @@ export default function StoryVideo({
         isPlaying ? "is-playing" : ""
       }`}
     >
-      {prefersReducedMotion && !withSound ? (
-        <Image
-          src={poster}
-          alt=""
-          fill
-          sizes="(max-width: 900px) 100vw, 58vw"
-          style={{ objectPosition: focus }}
-        />
-      ) : (
-        <video
-          ref={videoRef}
-          autoPlay={isActive && !userPaused && !withSound}
-          muted={!withSound}
-          loop={!withSound}
-          playsInline
-          preload="metadata"
-          poster={poster}
-          aria-hidden="true"
-          style={{ objectPosition: focus }}
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
-          onEnded={() => setIsPlaying(false)}
-        >
-          {isNear ? <source src={video} type="video/mp4" /> : null}
-        </video>
-      )}
+      <video
+        ref={videoRef}
+        muted={!withSound}
+        loop={!withSound && !prefersReducedMotion}
+        playsInline
+        preload="none"
+        poster={poster}
+        aria-hidden="true"
+        style={{ objectPosition: focus }}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onEnded={() => setIsPlaying(false)}
+      >
+        {isNear ? <source src={video} type="video/mp4" /> : null}
+      </video>
 
-      {isNear && (!prefersReducedMotion || withSound) ? (
+      {isNear ? (
         <button
           type="button"
           className="studio-story-play"

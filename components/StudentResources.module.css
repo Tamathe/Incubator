@@ -1,0 +1,9 @@
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.card { min-width: 0; border: 1px solid #303030; background: #111; }
+.image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.copy { padding: 24px; }
+.copy h3 { margin: 0; color: #fff; font-size: 26px; line-height: 1.15; }
+.copy p { color: #c4c4c4; font-size: 15px; line-height: 1.6; }
+.copy .format { color: #82b3ff; font: 12px var(--mono); }
+.copy a { display: inline-block; padding: 12px 0; color: #fff; text-decoration: underline; text-underline-offset: 4px; line-height: 1.6; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }

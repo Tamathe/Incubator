@@ -53,21 +53,22 @@ describe("POST /api/pitch", () => {
   });
 
   it("places a seven-day hold on an available Friday", async () => {
+    vi.setSystemTime(new Date("2026-12-14T14:00:00.000Z"));
     const res = await post(
       {
         ...valid,
-        preferredFriday: "2026-09-18",
-        alternateFriday: "2026-10-09",
+        preferredFriday: "2027-03-26",
+        alternateFriday: "2027-04-23",
       },
       { "x-forwarded-for": "3.3.3.5" },
     );
     expect(res.status).toBe(204);
     expect(pitchCreateMock.mock.calls[0][0].data).toMatchObject({
       bookingStatus: "requested",
-      preferredFriday: new Date("2026-09-18T00:00:00.000Z"),
-      alternateFriday: new Date("2026-10-09T00:00:00.000Z"),
-      scheduledFriday: new Date("2026-09-18T00:00:00.000Z"),
-      bookingHoldUntil: new Date("2026-07-28T14:00:00.000Z"),
+      preferredFriday: new Date("2027-03-26T00:00:00.000Z"),
+      alternateFriday: new Date("2027-04-23T00:00:00.000Z"),
+      scheduledFriday: new Date("2027-03-26T00:00:00.000Z"),
+      bookingHoldUntil: new Date("2026-12-21T14:00:00.000Z"),
     });
   });
 

@@ -6,7 +6,7 @@ import { useRef, type KeyboardEvent } from "react";
 export default function MobileNav({
   active,
 }: {
-  active?: "overview" | "fridays" | "projects";
+  active?: "overview" | "fridays" | "projects" | "sessions";
 }) {
   const menuRef = useRef<HTMLDetailsElement>(null);
 
@@ -25,17 +25,20 @@ export default function MobileNav({
       <summary aria-label="Open site navigation">Menu</summary>
       <div className="nav-mobile-panel">
         <Link
-          href="/#work"
-          className={
-            active === "overview" || active === "projects" ? "active" : undefined
-          }
+          href="/projects"
+          className={active === "projects" ? "active" : undefined}
+          aria-current={active === "projects" ? "page" : undefined}
           onClick={closeMenu}
         >
-          Work
+          Projects
+        </Link>
+        <Link href="/sessions" className={active === "sessions" ? "active" : undefined} aria-current={active === "sessions" ? "page" : undefined} onClick={closeMenu}>
+          Sessions
         </Link>
         <Link
           href="/fridays"
           className={active === "fridays" ? "active" : undefined}
+          aria-current={active === "fridays" ? "page" : undefined}
           onClick={closeMenu}
         >
           Fridays
@@ -45,7 +48,7 @@ export default function MobileNav({
           className="nav-mobile-cta"
           onClick={closeMenu}
         >
-          Join the Incubator <span aria-hidden="true">-&gt;</span>
+          Join the Incubator <span aria-hidden="true">→</span>
         </Link>
       </div>
     </details>

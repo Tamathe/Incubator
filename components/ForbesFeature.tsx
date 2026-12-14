@@ -18,24 +18,6 @@ export default function ForbesFeature() {
           <h2 id="forbes-feature-title">
             “You Can’t Outsource Understanding”
           </h2>
-          <blockquote cite={FORBES_ARTICLE_URL}>
-            <p>
-              “The university’s AI incubator … brings together people from
-              medicine, engineering, law, agriculture, physical therapy and
-              other fields to build projects that no one discipline could
-              develop as effectively on its own.
-            </p>
-            <p>
-              That work is closely tied to Kentucky’s public mission. In rural
-              communities hours from medical specialists, or cut off by
-              flooding, remote clinical support and drone delivery are not
-              demonstrations built for prestige but responses to conditions
-              people already face. For a public university whose graduates
-              often remain in Kentucky, this is as much workforce development
-              as experimentation.”
-            </p>
-            <cite>Forbes · July 2026</cite>
-          </blockquote>
         </div>
 
         <a
@@ -45,7 +27,7 @@ export default function ForbesFeature() {
           rel="noopener noreferrer"
           aria-label="Read the Forbes feature (opens in a new tab)"
         >
-          Read the Forbes feature <span aria-hidden="true">-&gt;</span>
+          Read the Forbes feature <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
