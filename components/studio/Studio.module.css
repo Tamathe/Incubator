@@ -93,6 +93,34 @@
 .highlights strong { display: block; margin: 4px 0; line-height: 1.22; font-size: 1.125rem; letter-spacing: -.025em; text-wrap: balance; }
 .highlights > a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .names { display: block; color: #c7cbd4; font-size: .9375rem; line-height: 1.4; }
+
+.groupPhoto {
+  max-width: 1680px;
+  margin: 0 auto;
+  scroll-margin-top: 80px;
+}
+.groupPhoto a { display: block; position: relative; cursor: zoom-in; }
+.groupPhoto img { width: 100%; height: auto; }
+@media (max-width: 700px) {
+  .groupPhoto { scroll-margin-top: 16px; }
+}
+/* Keep the full group in frame. On wide screens, trim the ceiling only. */
+@media (min-width: 741px) {
+  .groupPhoto img { aspect-ratio: 16 / 9; object-fit: cover; object-position: bottom; }
+}
+.groupPhoto svg {
+  position: absolute;
+  top: clamp(10px, 1.5vw, 24px);
+  right: clamp(10px, 1.5vw, 24px);
+  box-sizing: content-box;
+  padding: 9px;
+  color: #fff;
+  background: rgb(7 7 7 / .76);
+  border-radius: 50%;
+}
+.groupPhoto:hover svg, .groupPhoto a:focus-visible svg { background: #1857e5; }
+.groupPhoto a:focus-visible { outline: 3px solid #a6e36f; outline-offset: -4px; }
+
 .signup { max-width: 590px; }
 .signup :global(.join-incubator-action) { display: flex; flex-wrap: wrap; }
 .signup :global(.join-incubator-action) input[type="email"] { flex: 1 1 165px; font-size: 1rem; }

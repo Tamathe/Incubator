@@ -85,6 +85,23 @@ export default function HomePage() {
           <StudentReel />
         </OpenStudio>
 
+        <figure id="group-photo" className={styles.groupPhoto}>
+          <a href="/media/incubator-primary.jpg">
+            <Image
+              src="/media/incubator-primary.jpg"
+              alt="AI Incubator students, faculty and staff together at the UK campus showcase"
+              width={2400}
+              height={1600}
+              sizes="(max-width: 1680px) 100vw, 1680px"
+              quality={88}
+            />
+            <span className="sr-only"> (view full size)</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />
+            </svg>
+          </a>
+        </figure>
+
         <section id="student-work" aria-label="Student work" className="studio-student-work-stories">
           {STUDENT_STORIES.map((story, index) => {
             const work = studentVideos.find((item) => item.id === story.id);
