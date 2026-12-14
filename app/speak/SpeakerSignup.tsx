@@ -81,9 +81,9 @@ export default function SpeakerSignup() {
   }
   return <form onSubmit={reserve} className={styles.form}>
     <fieldset disabled={pending} className={styles.options}><legend>Open Fridays</legend>
-      {loadError ? <p role="alert">Availability couldn’t load. <button type="button" className="btn" onClick={() => setReload(n => n + 1)}>Try again</button></p>
+      {loadError ? <p role="alert">We couldn’t load the dates. <button type="button" className="btn" onClick={() => setReload(n => n + 1)}>Try again</button></p>
         : dates === null ? <p role="status">Loading open dates…</p>
-        : dates.length === 0 ? <p>All speaker slots are filled or have passed. <a href="mailto:Tama.The@uky.edu">Contact Tama</a> about another opportunity.</p>
+        : dates.length === 0 ? <p>There are no open Fridays this spring. <a href="mailto:Tama.The@uky.edu">Contact Tama</a> about a future date.</p>
         : Array.from(months, ([label, options]) => <div key={label} className={styles.month}>
           <h3>{label}</h3><div className={styles.days}>{options.map(option => <label key={option} className={styles.day}>
             <input aria-label={fullDate.format(asDate(option))} type="radio" name="date" value={option}
@@ -95,8 +95,8 @@ export default function SpeakerSignup() {
     <fieldset disabled={pending} hidden={!dates?.length} className={styles.details}><legend>Speaker details</legend>
       <label>Your name<input name="name" autoComplete="name" maxLength={200} required /></label>
       <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
-      <label className={styles.wide}>Working talk topic<input name="topic" maxLength={300} required /></label>
-      <p className={styles.wide}>Your name, email and topic go to the organizers. Please leave out confidential information.</p>
+      <label className={styles.wide}>Proposed topic<input name="topic" maxLength={300} required /></label>
+      <p className={styles.wide}>Your name, email and topic go to the organizers. Leave out confidential details.</p>
       {notice && <p role="alert" className={styles.wide}>{notice}</p>}
       <button className="btn primary" type="submit" disabled={!date || pending}>{pending ? "Reserving…" : date ? "Reserve " + fullDate.format(asDate(date)) : "Reserve my Friday"}</button>
     </fieldset>

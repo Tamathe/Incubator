@@ -6,7 +6,7 @@ import styles from "./speaker.module.css";
 
 export const metadata = {
   title: "Speak on a Friday · AI Incubator",
-  description: "Reserve a spring Friday for a demonstration, talk or guided conversation with the AI Incubator.",
+  description: "Available dates for the AI Incubator’s Spring 2027 Speaker Series.",
   alternates: { canonical: "/speak" },
 };
 
@@ -17,14 +17,14 @@ export default function SpeakPage() {
       <main className={styles.main}>
         <header className={styles.header}>
           <p className={styles.term}>Spring 2027 · Microsoft Teams</p>
-          <h1>Choose a Friday to speak.</h1>
-          <p>Show us something you’ve tried, give a talk or let us ask the questions. We meet on Fridays from <strong>noon to 12:50 p.m. Eastern</strong>.</p>
-          <p>Speaking together? Reserve one date for your whole group.</p>
+          <h1>Speak on a Friday</h1>
+          <p>We meet from <strong>noon to 12:50 p.m. Eastern</strong>. You can give a talk or demo, or we can interview you.</p>
+          <p>Only one person needs to sign up for a group.</p>
         </header>
         <SpeakerSignup />
         <div className={styles.links}>
-          <Link href="/fridays#schedule">Meet the spring speakers</Link>
-          <Link href="/fridays#interest">Ask a question without booking</Link>
+          <Link href="/fridays#schedule">Speaker schedule</Link>
+          <Link href="/fridays#interest">Ask a question</Link>
         </div>
       </main>
       <Footer />

@@ -11,14 +11,18 @@ import SeriesLineup from "./SeriesLineup";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
-const description = "Meet the AI@UK Incubator's spring 2027 speakers. Explore AI in architecture, science, healthcare, social work, finance, and education. Fridays, noon–12:50 p.m. Eastern.";
+
+const title = "Spring 2027 Speaker Series · AI@UK Incubator";
+const description = "Friday speakers and dates at the AI Incubator. Noon to 12:50 p.m. Eastern on Microsoft Teams.";
 export const metadata: Metadata = {
-  title: "Spring 2027 Friday Speaker Series · AI Incubator", description,
+  title, description,
   alternates: { canonical: "/fridays" },
-  openGraph: { title: "Who's using AI at UK? Spring 2027 Fridays", description, type: "website", url: "/fridays", images: [{ url: "/speakers/spring-2027/series-social.jpg", width: 1200, height: 1200, alt: "AI Incubator Spring 2027 speaker series" }] },
-  twitter: { card: "summary_large_image", title: "Who's using AI at UK? Spring 2027 Fridays", description, images: ["/speakers/spring-2027/series-social.jpg"] },
+  openGraph: { title, description, type: "website", url: "/fridays" },
+  twitter: { card: "summary_large_image", title, description },
 };
+
 type FridaysPageProps = { searchParams: Promise<{ project?: string | string[] }> };
+
 export default async function FridaysPage({ searchParams }: FridaysPageProps) {
   const query = await searchParams;
   const projectId = Array.isArray(query.project) ? query.project[0] : query.project;
@@ -29,13 +33,18 @@ export default async function FridaysPage({ searchParams }: FridaysPageProps) {
       <main className={`community-page ${styles.page}`}>
         <header className={`container ${styles.hero}`}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>AI@UK Incubator / Spring 2027</p>
-            <h1>Who’s using AI<br /><span>at UK?</span></h1>
-            <p className={styles.heroLead}>Where would an architect overrule AI? How does a professor use it to practice a hard conversation? Spend a Friday with the people trying it across campus.</p>
-            <div className={styles.heroActions}><a className={styles.primaryButton} href="#schedule">Explore the speakers</a><a className={styles.secondaryButton} href="#join">Join the conversation</a></div>
-            <p className={styles.welcome}>No AI or coding experience needed. You’re welcome to just listen.</p>
+            <p className={styles.eyebrow}>Fridays at the AI Incubator</p>
+            <h1>Who’s using AI<br /> <span>at UK?</span></h1>
+            <p className={styles.heroLead}>
+              Jeff Cain’s students practice difficult conversations with AI.
+              Akinbode Adedeji studies how sensors can detect gluten in food.
+            </p>
+            <div className={styles.heroActions}>
+              <a className={styles.primaryButton} href="#schedule">See the schedule</a>
+              <a className={styles.secondaryButton} href="#join">Get the Teams link</a>
+            </div>
           </div>
-          <div className={styles.heroPeople} aria-label="Meet the spring speakers">
+          <div className={styles.heroPeople} aria-label="Spring speakers">
             <div className={styles.portraitWall}>
               {studioFridays.filter((item) => item.speakers.length).map((event, i) => (
                 <a key={event.id} href={"#" + event.id} style={{ gridColumn: "span " + event.speakers.length }}>
@@ -43,24 +52,83 @@ export default async function FridaysPage({ searchParams }: FridaysPageProps) {
                 </a>
               ))}
               <div className={styles.wallCaption}>
-                <strong>{fridaySeries.speakers.length} speakers</strong>
-                <span>{fridaySeries.sessions.length} conversations</span>
+                <span>Spring 2027</span>{" "}<strong>Speaker Series</strong>
               </div>
               <a className={styles.wallLink} href="#schedule" aria-label="See all dates">↓</a>
             </div>
-            <p className={styles.wallNote}>Select a photo to meet the speakers.</p>
           </div>
         </header>
-        <div className={styles.scheduleBand}><div className={`container ${styles.scheduleInner}`}><div><span>WHEN</span><strong>Fridays, noon–12:50 p.m.</strong><p>Eastern time · January–April 2027</p></div><div><span>WHERE</span><strong>Online on Microsoft Teams</strong><p>Presentations, demos & guided conversations</p></div><a className={styles.lightButton} href="/api/calendar/spring-2027.ics">Download spring dates</a></div></div>
-        <div className="container">
-          <section className={styles.kickoff} id="spring-kickoff" aria-labelledby="kickoff-title"><div className={styles.kickoffDate}><span>JAN</span><strong>15</strong></div><div><p className={styles.eyebrow}>Spring kickoff</p><h2 id="kickoff-title">{fridaySeries.kickoff.title}</h2><p>{fridaySeries.kickoff.description}</p></div><a className={styles.textLink} href="/api/calendar/spring-2027.ics?session=spring-kickoff">Save the kickoff</a></section>
-          <SeriesLineup speakers={fridaySeries.speakers} sessions={fridaySeries.sessions} />
-          <section className={styles.inviteSpeaker} id="propose"><div><p className={styles.eyebrow}>Speak on a Friday</p><h2>What are you trying?</h2><p>Share a project, walk us through a demo, or let us ask the questions. You don't need a polished talk.</p></div><a className={styles.secondaryButton} href="/speak">See open Fridays</a></section>
+
+        <div className={styles.scheduleBand}>
+          <div className={`container ${styles.scheduleInner}`}>
+            <div><span>January–April 2027</span><strong>Fridays, noon–12:50 p.m. Eastern</strong></div>
+            <div><span>Online</span><strong>Microsoft Teams</strong></div>
+            <a className={styles.lightButton} href="/api/calendar/spring-2027.ics">Download spring dates</a>
+          </div>
         </div>
-        <section className={styles.joinSection} id="join" aria-labelledby="join-title"><div className={`container ${styles.joinGrid}`}><div><p className={styles.eyebrow}>Pull up a chair</p><h2 id="join-title">Your field belongs<br />in this conversation.</h2><p>Come for any session. Sign up for the Teams link and reminders, or ask for a one-time invitation.</p><a className={styles.textLink} href="mailto:incubator@uky.edu?subject=Friday%20meeting%20link">Ask for the meeting link<span className="sr-only"> (opens in a new tab)</span></a></div><div className={styles.signup}><h3>Stay in the loop.</h3><p>Get Friday reminders by email.</p><JoinIncubator /></div></div></section>
-        <section className={`container ${styles.practical}`} aria-labelledby="practical-title"><div><p className={styles.eyebrow}>A few useful details</p><h2 id="practical-title">Come as you are.</h2></div><div className={styles.faq}><details><summary>Do I need to know anything about AI?</summary><p>No. The group brings together people with different backgrounds and levels of experience. Listening, asking questions, and making connections are all ways to participate.</p></details><details><summary>What does a Friday session feel like?</summary><p>We meet online for 50 minutes. A speaker may share a presentation, demonstrate something, or join a guided conversation. The format can vary, and there is room for discussion.</p></details><details><summary>How do I add sessions to my calendar?</summary><p>Use “Download spring dates” for all booked speaker sessions and the January 15 kickoff, or save a single session. Calendar files use Eastern time and link back to the session. <a href="#join">Get the Teams link by email</a> before you join.</p></details><details><summary>Can I explore previous sessions?</summary><p>Watch <a href="/sessions">student demos and the workshop recording</a> whenever you like.</p></details></div></section>
-        <section className={`container ${styles.interest}`} id="interest" aria-labelledby="interest-title"><div><p className={styles.eyebrow}>Keep the conversation going</p><h2 id="interest-title">{project ? `Interested in ${project.name}?` : "Have a project in mind?"}</h2><p>Tell us what you want to explore or where you'd like to contribute. No presentation or meeting date is needed.</p></div><ProjectInterest key={project?.id ?? "general-interest"} projectName={project?.name} /></section>
-      </main><Footer />
+        <div className="container">
+          <section className={styles.kickoff} id="spring-kickoff" aria-labelledby="kickoff-title">
+            <div className={styles.kickoffDate}><span>Jan</span><strong>15</strong></div>
+            <div>
+              <h2 id="kickoff-title">{fridaySeries.kickoff.title}</h2>
+              <p>{fridaySeries.kickoff.description}</p>
+            </div>
+            <a className={styles.textLink} href="/api/calendar/spring-2027.ics?session=spring-kickoff">Add kickoff to calendar</a>
+          </section>
+          <SeriesLineup speakers={fridaySeries.speakers} sessions={fridaySeries.sessions} />
+          <section className={styles.inviteSpeaker} id="propose">
+            <div>
+              <h2>Speak on a Friday</h2>
+              <p>You can give a talk, show a demo or have us interview you.</p>
+            </div>
+            <a className={styles.secondaryButton} href="/speak">See open Fridays</a>
+          </section>
+        </div>
+
+        <section className={styles.joinSection} id="join" aria-labelledby="join-title">
+          <div className={`container ${styles.joinGrid}`}>
+            <div>
+              <h2 id="join-title">Get the Teams link</h2>
+              <p>You can attend without joining the email list.</p>
+              <a className={styles.textLink} href="mailto:incubator@uky.edu?subject=Friday%20meeting%20link">
+                Request a one-time link
+              </a>
+            </div>
+            <div className={styles.signup}>
+              <h3>Friday emails</h3>
+              <JoinIncubator />
+            </div>
+          </div>
+        </section>
+
+        <section className={`container ${styles.practical}`} aria-labelledby="practical-title">
+          <h2 id="practical-title">Before your first Friday</h2>
+          <div className={styles.faq}>
+            <details>
+              <summary>Do I need experience with AI?</summary>
+              <p>No. You can just listen.</p>
+            </details>
+            <details>
+              <summary>What happens during a session?</summary>
+              <p>We meet on Teams for 50 minutes. You can ask the speaker questions during the session.</p>
+            </details>
+            <details>
+              <summary>How do I save the dates?</summary>
+              <p><a href="/api/calendar/spring-2027.ics">Download the spring calendar</a> or use “Add to calendar” for a single Friday. Topics may change.</p>
+            </details>
+            <details>
+              <summary>Are recordings available?</summary>
+              <p><a href="/sessions">Watch the student demos and coding workshop</a>.</p>
+            </details>
+          </div>
+        </section>
+
+        <section className={`container ${styles.interest}`} id="interest" aria-labelledby="interest-title">
+          <h2 id="interest-title">{project ? `Ask about ${project.name}` : "Ask about a project"}</h2>
+          <ProjectInterest key={project?.id ?? "general-interest"} projectName={project?.name} />
+        </section>
+      </main>
+      <Footer />
     </>
   );
 }

@@ -36,7 +36,7 @@ export default async function SubscribersPage() {
 
       {subs.length === 0 ? (
         <p className="small" style={{ color: "var(--ink-3)" }}>
-          No subscribers yet. Add one above, or wait for signups from the footer / <code>/join</code> form.
+          No subscribers yet.
         </p>
       ) : (
         <table className="admin-table">

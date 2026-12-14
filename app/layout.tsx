@@ -5,9 +5,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://ukyincubator.com",
   ),
-  title: "AI Incubator at UK | Learn by Building Together",
+  title: "AI Incubator at UK",
   description:
-    "A Friday community where UK students, faculty, and staff learn what AI can and cannot do by working on real problems together.",
+    "UK students, faculty and staff share their AI projects on Fridays at noon Eastern on Microsoft Teams.",
   icons: {
     icon: {
       url: "/ai-at-uk-incubator-logo-favicon.png",
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "The AI Incubator at UK",
+    title: "AI Incubator at UK",
     description:
-      "Come learn what AI can and cannot do by working on real problems with people across UK.",
+      "UK students, faculty and staff share their AI projects on Fridays at noon Eastern on Microsoft Teams.",
     type: "website",
     siteName: "AI Incubator @ University of Kentucky",
     url: "/",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The AI Incubator at UK",
+    title: "AI Incubator at UK",
     description:
-      "Come learn what AI can and cannot do by working on real problems with people across UK.",
+      "UK students, faculty and staff share their AI projects on Fridays at noon Eastern on Microsoft Teams.",
     images: ["/media/incubator-commercial-poster.jpg"],
   },
 };

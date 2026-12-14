@@ -12,17 +12,16 @@ export default function PrivacyPage() {
     <main className={styles.page}>
       <div className="container">
         <h1>Privacy and contact</h1>
-        <p>The AI Incubator uses information you submit to organize participation and share community updates.</p>
-        <h2>Joining and email updates</h2>
-        <p>Joining saves your email address in the Incubator member list and subscribes that address to Incubator updates. To attend once without subscribing, <a href="mailto:incubator@uky.edu?subject=Friday%20meeting%20link">ask for a meeting link</a>.</p>
-        <p>To stop updates or ask about your information, <a href="mailto:incubator@uky.edu?subject=Incubator%20privacy%20request">email incubator@uky.edu</a>. The organizers handle these requests.</p>
-        <h2>Project interest and proposals</h2>
-        <p>The project form saves your name, email, question and any project you selected for the organizers to review. Speaker signup also records the Friday you choose and your proposed topic. Sharing interest does not subscribe you to email updates.</p>
-        <p>Please do not submit patient information, confidential research data, or other sensitive material through these forms.</p>
+        <h2>Email updates</h2>
+        <p>When you join, we save your email address on the member list and send you Incubator updates. To attend without subscribing, <a href="mailto:incubator@uky.edu?subject=Friday%20meeting%20link">ask for a meeting link</a>.</p>
+        <p>To stop updates or ask about your information, <a href="mailto:incubator@uky.edu?subject=Incubator%20privacy%20request">email incubator@uky.edu</a>.</p>
+        <h2>Project questions and speaker signup</h2>
+        <p>Both forms save your name and email for the organizers. The project form also saves your question and the project you selected. Speaker signup records your topic and date. Asking about a project won’t add you to the email list.</p>
+        <p>Keep patient information, confidential research data and other sensitive details out of both forms.</p>
         <h2>Website and linked services</h2>
-        <p>Member signup records the IP address and browser information supplied with the request. Administrative access to submissions is protected. Names and responses are not automatically displayed on the public site.</p>
-        <p>Links to YouTube, Forbes, Microsoft Teams, and other services open their websites. Those services have their own privacy practices.</p>
-        <p><Link href="/fridays#join">Back to joining the Incubator</Link></p>
+        <p>When you join, the site records your IP address and browser information. Organizers need to sign in to see submissions. The site doesn’t automatically publish your name or answers.</p>
+        <p>YouTube, Forbes, Microsoft Teams and other linked services have their own privacy policies.</p>
+        <p><Link href="/fridays#join">Back to Friday signup</Link></p>
       </div>
     </main>
     <Footer />

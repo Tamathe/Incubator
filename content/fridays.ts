@@ -8,7 +8,7 @@ export interface FridaySpeaker {
   name: string;
   role: string;
   affiliation: string;
-  bio: string;
+  bio?: string;
   image: string;
   links: { label: string; href: string }[];
 }
@@ -34,7 +34,7 @@ export const fridaySeries: {
     "id": "spring-kickoff",
     "date": "2027-01-15",
     "title": "Spring kickoff and project updates",
-    "description": "Reconnect for the spring, share what you are working on, and bring an idea, a question, or a project update to the group."
+    "description": "We’ll catch up on student projects and talk about what we’d like to work on this spring."
   },
   "speakers": [
     {
@@ -42,7 +42,6 @@ export const fridaySeries: {
       "name": "Jesse Voigt",
       "role": "Co-founder, Studio Jesse James",
       "affiliation": "Architecture and design",
-      "bio": "An architect and educator whose practice brings together buildings, art, and AI-informed design. Jesse connects the design studio with the everyday realities of running a small practice.",
       "image": "/speakers/spring-2027/jesse-voigt.jpg",
       "links": [
         {
@@ -60,7 +59,7 @@ export const fridaySeries: {
       "name": "Jeff Cain",
       "role": "Professor and Vice Chair for Education",
       "affiliation": "UK College of Pharmacy",
-      "bio": "Jeff directs the Office of Teaching Innovation & Scholarship and co-hosts Pharmacy Fika. His teaching work includes AI role-play that gives students a place to practice difficult workplace conversations.",
+      "bio": "Jeff directs the Office of Teaching Innovation & Scholarship and co-hosts Pharmacy Fika.",
       "image": "/speakers/spring-2027/jeff-cain.jpg",
       "links": [
         {
@@ -78,7 +77,6 @@ export const fridaySeries: {
       "name": "Akinbode Adedeji",
       "role": "Professor of Food Process Engineering",
       "affiliation": "University of Kentucky",
-      "bio": "Akinbode studies how engineering and machine learning can help assess food quality and safety. His work connects food processing with sensing, data, and practical decisions about what we eat.",
       "image": "/speakers/spring-2027/akinbode-adedeji.jpg",
       "links": [
         {
@@ -96,7 +94,6 @@ export const fridaySeries: {
       "name": "Hady Sabra",
       "role": "PhD candidate, Hartz Lab",
       "affiliation": "UK Sanders-Brown Center on Aging",
-      "bio": "Hady studies Alzheimer's disease in UK's research community. He brings a graduate researcher's perspective on both the science of aging and the practical ways AI fits into everyday work.",
       "image": "/speakers/spring-2027/hady-sabra.jpg",
       "links": [
         {
@@ -114,7 +111,7 @@ export const fridaySeries: {
       "name": "Jon Bronner",
       "role": "Medical Director for Simulation",
       "affiliation": "UK HealthCare",
-      "bio": "Jon works at the intersection of emergency medicine, simulation, and clinical education, bringing a clinician's perspective to how people prepare for high-stakes care.",
+      "bio": "Jon is an emergency physician who teaches with clinical simulations.",
       "image": "/speakers/spring-2027/jon-bronner.jpg",
       "links": [
         {
@@ -132,7 +129,7 @@ export const fridaySeries: {
       "name": "Ryan Hunton",
       "role": "Director, PA Academic Residency Program",
       "affiliation": "University of Kentucky",
-      "bio": "Ryan is an emergency medicine physician assistant and educator. His interests include simulation, point-of-care ultrasound, and large language models in healthcare education.",
+      "bio": "Ryan is an emergency medicine physician assistant with an interest in point-of-care ultrasound and language models.",
       "image": "/speakers/spring-2027/ryan-hunton.jpg",
       "links": [
         {
@@ -150,7 +147,6 @@ export const fridaySeries: {
       "name": "Sally Ellingson",
       "role": "Director, Cancer Research Informatics",
       "affiliation": "UK Markey Cancer Center",
-      "bio": "Sally brings computational biology, large-scale data analysis, and high-performance computing to cancer research. Her work connects the tools of computing with questions in biology and drug discovery.",
       "image": "/speakers/spring-2027/sally-ellingson.jpg",
       "links": [
         {
@@ -168,7 +164,7 @@ export const fridaySeries: {
       "name": "Priscila Llamosa",
       "role": "Visiting Clinical Assistant Professor",
       "affiliation": "UK College of Social Work",
-      "bio": "Priscila connects neuroscience, social work practice, and education. Her AI teaching examines practical uses in direct service, from documentation to accessible materials for clients. She is the author of Pathways in Social Work.",
+      "bio": "Priscila wrote Pathways in Social Work. She teaches social workers how to use AI in client documentation.",
       "image": "/speakers/spring-2027/priscila-llamosa.jpg",
       "links": [
         {
@@ -186,7 +182,7 @@ export const fridaySeries: {
       "name": "Shane Hadden",
       "role": "Director of Undergraduate Studies, Finance",
       "affiliation": "UK Gatton College of Business and Economics",
-      "bio": "Shane brings three decades of experience in global financial innovation to the classroom. His teaching connects financial systems, entrepreneurship, and the possibilities of AI in learning.",
+      "bio": "Shane has spent three decades working in financial innovation.",
       "image": "/speakers/spring-2027/shane-hadden.jpg",
       "links": [
         {
@@ -204,7 +200,7 @@ export const fridaySeries: {
       "name": "Ana Bastos de Carvalho",
       "role": "Retinal specialist & UK Global Ophthalmology co-founder",
       "affiliation": "University of Kentucky",
-      "bio": "Ana is a retinal specialist and co-founder of UK Global Ophthalmology. Her work connects eye care, screening, and access to services in underserved communities.",
+      "bio": "Ana works to improve access to eye care in underserved communities.",
       "image": "/speakers/spring-2027/ana-bastos-de-carvalho.jpg",
       "links": [
         {
@@ -222,7 +218,6 @@ export const fridaySeries: {
       "name": "Sarah Kercsmar",
       "role": "Chair, Health and Clinical Sciences",
       "affiliation": "UK College of Health Sciences",
-      "bio": "Sarah leads the Department of Health and Clinical Sciences. Her work in health administration and education brings an organizational perspective to preparing the next generation of healthcare leaders.",
       "image": "/speakers/spring-2027/sarah-kercsmar.jpg",
       "links": [
         {
@@ -240,7 +235,6 @@ export const fridaySeries: {
       "name": "Brittani Moberly",
       "role": "Director, Clinical Leadership and Management",
       "affiliation": "UK College of Health Sciences",
-      "bio": "Brittani leads the Clinical Leadership and Management program, helping students prepare for the decisions, teams, and systems involved in healthcare administration.",
       "image": "/speakers/spring-2027/brittani-moberly.jpg",
       "links": [
         {
@@ -254,7 +248,7 @@ export const fridaySeries: {
       "name": "Katherine Woods",
       "role": "Adjunct Faculty, Clinical Leadership and Management",
       "affiliation": "UK College of Health Sciences",
-      "bio": "Katherine teaches future healthcare leaders. Her award-winning doctoral work examines adoption of AI-assisted documentation and what emerging technologies mean for healthcare education.",
+      "bio": "Katherine’s doctoral research examined how clinicians adopt AI tools for documentation.",
       "image": "/speakers/spring-2027/katherine-woods.jpg",
       "links": [
         {
@@ -280,7 +274,7 @@ export const fridaySeries: {
       "speakerIds": [
         "jesse-voigt"
       ],
-      "description": "From design studio experiments to a small professional practice: a conversation about AI in architecture and robotics, where it helps, and where human judgment still matters.",
+      "description": "Where would an architect overrule AI? Jesse Voigt draws on her experience teaching design and running a small practice.",
       "kind": "presentation",
       "shortTitle": "AI, robotics, and healthy skepticism"
     },
@@ -295,7 +289,7 @@ export const fridaySeries: {
       "speakerIds": [
         "jeff-cain"
       ],
-      "description": "What can students learn by rehearsing a difficult conversation with AI? Jeff shares his work with AI role-play and feedback, and the teaching rationale behind it.",
+      "description": "Jeff Cain uses AI role-play so students can rehearse a difficult workplace conversation and get feedback on what they said.",
       "kind": "presentation",
       "shortTitle": "Practicing tough conversations"
     },
@@ -310,7 +304,7 @@ export const fridaySeries: {
       "speakerIds": [
         "akinbode-adedeji"
       ],
-      "description": "Food quality and safety meet machine learning. Akinbode brings a food engineer's perspective on using data and sensing to understand food, including research on gluten detection.",
+      "description": "Akinbode Adedeji studies how sensors and machine learning can detect gluten in food.",
       "kind": "presentation",
       "shortTitle": "Detecting gluten in food"
     },
@@ -326,7 +320,7 @@ export const fridaySeries: {
       "speakerIds": [
         "hady-sabra"
       ],
-      "description": "A look at Alzheimer's research at UK through the eyes of a graduate researcher, alongside a practical conversation about how Hady uses AI across his day-to-day work.",
+      "description": "Hady Sabra studies genetic risk for Alzheimer’s disease. He’ll also share how he uses AI in his day-to-day work as a graduate student.",
       "kind": "presentation",
       "shortTitle": "Studying genetic risk for Alzheimer’s"
     },
@@ -343,7 +337,7 @@ export const fridaySeries: {
         "jon-bronner",
         "ryan-hunton"
       ],
-      "description": "Jon and Ryan join us for a conversation at the intersection of simulation and clinical education, bringing perspectives from emergency medicine and physician assistant training.",
+      "description": "Jon Bronner and Ryan Hunton discuss how clinicians practice patient care through simulation.",
       "kind": "presentation",
       "shortTitle": "Simulating patient care"
     },
@@ -359,7 +353,7 @@ export const fridaySeries: {
       "speakerIds": [
         "sally-ellingson"
       ],
-      "description": "A guided conversation about Sally's work in AI, cancer research, and drug discovery, connecting computational methods with the biological questions they can help researchers explore.",
+      "description": "Sally Ellingson uses computer models to narrow down which potential cancer drugs to test.",
       "kind": "roundtable",
       "shortTitle": "Finding new drugs to treat cancer"
     },
@@ -375,7 +369,7 @@ export const fridaySeries: {
       "speakerIds": [
         "priscila-llamosa"
       ],
-      "description": "A conversation about AI in work with clients: practical possibilities, professional judgment, and how emerging tools fit into the human relationships at the center of social work.",
+      "description": "Priscila Llamosa looks at how social workers can use AI to make client handouts easier to read.",
       "kind": "presentation",
       "shortTitle": "Writing clearer client handouts"
     },
@@ -391,7 +385,7 @@ export const fridaySeries: {
       "speakerIds": [
         "shane-hadden"
       ],
-      "description": "Shane shares how he uses AI in teaching global finance, bringing his experience in financial innovation into a conversation about how students learn.",
+      "description": "Shane Hadden shares examples of how he uses AI in his global finance class.",
       "kind": "presentation",
       "shortTitle": "Teaching global finance"
     },
@@ -407,7 +401,7 @@ export const fridaySeries: {
       "speakerIds": [
         "ana-bastos-de-carvalho"
       ],
-      "description": "Ana presents the Rural Health Connected Care Platform, bringing a retinal specialist's perspective to screening, connected care, and access in rural communities.",
+      "description": "Ana Bastos de Carvalho discusses retinal screening in rural Kentucky and how patients get follow-up care after an abnormal result.",
       "kind": "presentation",
       "shortTitle": "Preventative population health"
     },
@@ -425,7 +419,7 @@ export const fridaySeries: {
         "brittani-moberly",
         "katherine-woods"
       ],
-      "description": "Three perspectives from UK's College of Health Sciences on AI in the education of future healthcare administrators: program leadership, teaching, and research on emerging technologies.",
+      "description": "Sarah Kercsmar, Brittani Moberly and Katherine Woods discuss what future health administrators need to know about AI.",
       "kind": "presentation",
       "shortTitle": "Training healthcare leaders"
     }

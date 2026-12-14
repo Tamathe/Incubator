@@ -54,7 +54,7 @@ export default async function PitchesPage({ searchParams }: PageProps) {
 
       {pitches.length === 0 ? (
         <p className="small" style={{ color: "var(--ink-3)" }}>
-          No pitches yet. The form is live on <code>/join</code> (Path 02).
+          No submissions yet.
         </p>
       ) : (
         <div style={{ display: "grid", gridTemplateColumns: selected ? "1fr 420px" : "1fr", gap: 24 }}>
@@ -177,12 +177,12 @@ export default async function PitchesPage({ searchParams }: PageProps) {
                 <button type="submit" className="btn sm primary" style={{ marginTop: 8 }}>Save status</button>
               </form>
 
-              <h3 className="eyebrow">What they are bringing</h3>
+              <h3 className="eyebrow">Topic or question</h3>
               <p style={{ margin: "6px 0 16px 0", fontSize: 14, whiteSpace: "pre-wrap" }}>{selected.problem}</p>
-              <h3 className="eyebrow">What they want from the room</h3>
+              <h3 className="eyebrow">Audience or project</h3>
               <p style={{ margin: "6px 0 16px 0", fontSize: 14, whiteSpace: "pre-wrap" }}>{selected.affected}</p>
-              <h3 className="eyebrow">What the group should know first</h3>
-              <p style={{ margin: "6px 0 16px 0", fontSize: 14, whiteSpace: "pre-wrap" }}>{selected.firstBuild || "Nothing else yet."}</p>
+              <h3 className="eyebrow">Background</h3>
+              <p style={{ margin: "6px 0 16px 0", fontSize: 14, whiteSpace: "pre-wrap" }}>{selected.firstBuild || "None provided."}</p>
 
               <form action={async (fd) => { "use server"; await setPitchNotes(selected.id, String(fd.get("notes") ?? "")); }}>
                 <label className="eyebrow" style={{ display: "block", marginBottom: 6 }}>Private notes</label>

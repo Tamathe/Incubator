@@ -34,7 +34,7 @@ function ChapterLink({
 }) {
   const contents = (
     <>
-      {link.label} <span aria-hidden="true">-&gt;</span>
+      {link.label} <span aria-hidden="true">→</span>
     </>
   );
 

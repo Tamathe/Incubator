@@ -3,8 +3,7 @@
 .intro { display:grid; grid-template-columns:1fr 1.08fr; gap:clamp(32px,5vw,80px); align-items:center; padding-block:clamp(50px,6vw,90px); }
 .page h1 { margin:14px 0 22px; font-size:clamp(3rem,5.4vw,5.25rem); line-height:1.02; font-weight:620; letter-spacing:-.052em; text-wrap:balance; }
 .page h2 { margin:0; font-size:clamp(2rem,3.2vw,3.1rem); font-weight:600; line-height:1.1; letter-spacing:-.038em; text-wrap:balance; }
-.intro p:not(.label), .heading p { margin:0; color:#c4cede; max-width:50ch; font-size:1.125rem; line-height:1.6; }
-.label { color:#a5cbff; font:600 .8rem/1.5 var(--mono); text-transform:uppercase; letter-spacing:.09em; margin:0; }
+.intro p { margin:0; color:#c4cede; max-width:50ch; font-size:1.125rem; line-height:1.6; }
 .actions { display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center; margin-top:26px; }
 .actions a:not(:first-child) { display:flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:5px; }
 .collection { scroll-margin-top:78px; }

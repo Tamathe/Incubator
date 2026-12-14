@@ -15,20 +15,19 @@ export default function WorkshopOutline() {
     <>
       <Nav active="sessions" />
       <main className={styles.page}>
-        <p className={styles.label}>Past session · July 31, 2026</p>
+        <p className={styles.label}>July 31, 2026</p>
         <h1>Copilot Cowork for Knowledge Work</h1>
         <p>Andrew Peng and Tama Thé</p>
-        <h2>Session outline</h2>
-        <p>How can you pick up a project without explaining it all over again? This workshop introduced three things you can give an AI tool before you ask it to draft anything.</p>
+        <h2>Setting up a project in Copilot</h2>
         <ul>
-          <li><strong>Context.</strong> Who will use the result, and what decision do they need to make?</li>
-          <li><strong>Instructions.</strong> What should the tool do, and what should it leave for you to check?</li>
-          <li><strong>Source material.</strong> Which files should it use, and what should it flag if the sources disagree?</li>
+          <li>Tell Copilot who will read the draft and what decision they need to make.</li>
+          <li>Specify which parts Copilot should draft and which you want to review yourself.</li>
+          <li>Attach the source files and ask Copilot to flag any discrepancies.</li>
         </ul>
-        <p>No public recording is available on this page.</p>
+        <p>There’s no public recording of this workshop.</p>
         <div className={styles.actions}>
           <Link href="/sessions#resources">Watch student demos</Link>
-          <Link href="/fridays#schedule">See upcoming Fridays →</Link>
+          <Link href="/fridays#schedule">Friday schedule →</Link>
         </div>
       </main>
       <Footer />

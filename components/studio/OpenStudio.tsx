@@ -53,10 +53,10 @@ export default function OpenStudio({ events, nextIndex, children }: Props) {
     <>
       <header className={"studio-shell " + styles.intro} id="about">
         <div className={styles.copy}>
-          <p className={styles.kicker}>AI Incubator <span>/</span> Lexington, Kentucky</p>
-          <h1>Learn AI by working on something real.</h1>
+          <p className={styles.kicker}>Lexington, Kentucky</p>
+          <h1>Fridays at the AI Incubator</h1>
           <p className={styles.lead}>
-            On Fridays, UK students, faculty and staff show each other what they’re trying and where they got stuck. You’re welcome to just listen.
+            UK students, faculty and staff show each other how they’re using AI and where they’ve gotten stuck.
           </p>
           {next && (
             <div className={styles.next}>
@@ -67,7 +67,7 @@ export default function OpenStudio({ events, nextIndex, children }: Props) {
           <div className={styles.actions}>
             {next ? (
               <a className={styles.primary} href={"/fridays#" + next.id} aria-haspopup="dialog" onClick={(e) => open(e, next)}>
-                {next.speakers.length ? "See the next Friday" : "See the kickoff"}
+                {next.speakers.length ? "Session details" : "Kickoff details"}
               </a>
             ) : <a className={styles.primary} href="#join">Get new dates</a>}
             <Link className={styles.link} href="/fridays#schedule"
@@ -81,7 +81,7 @@ export default function OpenStudio({ events, nextIndex, children }: Props) {
 
       <section className={"studio-shell " + styles.guests} id="fridays" aria-labelledby="studio-guests">
         <div className={styles.topline}>
-          <h2 id="studio-guests">{next ? "Who’s coming this spring" : "Spring conversations"}</h2>
+          <h2 id="studio-guests">Spring 2027 Speaker Series</h2>
           <Link href="/fridays#schedule" className={styles.link}
             aria-haspopup="dialog" onClick={(e) => open(e, "list")}>
             Full lineup <span aria-hidden="true">→</span>
@@ -104,12 +104,12 @@ export default function OpenStudio({ events, nextIndex, children }: Props) {
       <dialog className={styles.picker} ref={dialog} aria-labelledby="studio-panel-title" onClose={() => setPanel(null)}
         onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
         <div className={styles.bar}>
-          <span className={styles.kicker}>AI Incubator <span>/</span> Spring 2027</span>
+          <span className={styles.kicker}>AI Incubator</span>
           <button type="button" onClick={() => dialog.current?.close()}>Close <span aria-hidden="true">×</span></button>
         </div>
         <div className={styles.sheet}>
           <p className={styles.kicker}>{selected ? dateText(selected, true) : "Spring 2027"} · Microsoft Teams</p>
-          <h2 id="studio-panel-title" tabIndex={-1} ref={heading}>{selected?.title ?? "Pick a Friday."}</h2>
+          <h2 id="studio-panel-title" tabIndex={-1} ref={heading}>{selected?.title ?? "Spring schedule"}</h2>
           {selected ? (
             <>
               <SpeakerPortraits people={selected.speakers} size="detail" />
@@ -122,14 +122,13 @@ export default function OpenStudio({ events, nextIndex, children }: Props) {
                 <a className={styles.link} href={"/fridays#" + selected.id}>
                   {selected.speakers.length > 1 ? "Meet the speakers" : selected.speakers.length ? "Meet the speaker" : "Kickoff details"}
                 </a>
-                <a className={styles.link} href="/fridays#join">How to join</a>
+                <a className={styles.link} href="/fridays#join">Get the Teams link</a>
               </div>
               <button className={styles.back} type="button" onClick={() => setPanel("list")}>← All Fridays</button>
             </>
           ) : (
             <>
-              <p>Noon to 12:50 p.m. Eastern. Come for one conversation or come back every week.</p>
-              <p className={styles.note}>Booked dates only. Topics are working summaries. Select a date for details.</p>
+              <p>Fridays, noon to 12:50 p.m. Eastern</p>
               {events.map((event) => (
                 <button key={event.id} type="button" className={styles.row} data-session={event.id}
                   onClick={() => { listScroll.current = dialog.current?.scrollTop ?? 0; setPanel(event); }}>
@@ -139,7 +138,7 @@ export default function OpenStudio({ events, nextIndex, children }: Props) {
                 </button>
               ))}
               <div className={styles.actions}>
-                <a href="/fridays#schedule" className={styles.link}>Explore speaker profiles</a>
+                <a href="/fridays#schedule" className={styles.link}>Speaker profiles</a>
                 <a href="/api/calendar/spring-2027.ics" className={styles.link}>Download spring dates</a>
               </div>
             </>

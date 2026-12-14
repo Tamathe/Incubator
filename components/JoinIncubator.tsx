@@ -51,8 +51,8 @@ export default function JoinIncubator() {
       <div className="join-incubator-success" role="status">
         <span aria-hidden="true">&#10003;</span>
         <div>
-          <strong>You&apos;re in.</strong>
-          <p><a href="/fridays#schedule">Pick a Friday</a> and add it to your calendar.</p>
+          <strong>You’re on the list.</strong>
+          <p><a href="/fridays#schedule">See the Friday schedule</a></p>
         </div>
       </div>
     );
@@ -99,7 +99,7 @@ export default function JoinIncubator() {
         )}
       </form>
       <p className="join-incubator-note" id="join-incubator-note">
-        You’ll get Incubator news and the Friday meeting link. Fridays run from noon to 12:50 p.m. Eastern. <a href="/privacy">Privacy and contact</a>. To stop updates, <a href="mailto:incubator@uky.edu?subject=Stop%20Incubator%20updates">email the organizers</a>.
+        We’ll email you the Teams link and Incubator updates. <a href="/privacy">Privacy and contact</a> · <a href="mailto:incubator@uky.edu?subject=Stop%20Incubator%20updates">Unsubscribe by email</a>
       </p>
     </>
   );

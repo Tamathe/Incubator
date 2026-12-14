@@ -140,7 +140,6 @@
 .sheet { padding: var(--inset); }
 .sheet h2 { margin: 10px 0 18px; font-size: clamp(1.875rem, 5vw, 2.25rem); font-weight: 680; letter-spacing: -.045em; line-height: 1.08; outline: 0; }
 .sheet p:not(.kicker) { font-size: 1.125rem; margin: 0 0 16px; line-height: 1.55; }
-.sheet p.note:not(.kicker) { color: #465571; font-size: .875rem; margin-bottom: 10px; }
 .sheet .kicker { color: #1447c1; }
 .row {
   display: flex;

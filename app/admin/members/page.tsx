@@ -76,26 +76,20 @@ export default async function MembersPage() {
   return (
     <>
       <div className="topbar">
-        <div>
-          <h1>Members</h1>
-          <p className="small" style={{ color: "var(--ink-3)", marginTop: 5 }}>
-            Meeting attendees and people who joined through the website.
-          </p>
-        </div>
+        <h1>Members</h1>
         <a href="/api/admin/members.csv" className="btn sm" download>
           Export website members
         </a>
       </div>
 
       <section style={{ marginBottom: 36 }}>
-        <h2 style={{ fontSize: 16, marginBottom: 6 }}>Recent meeting attendees</h2>
+        <h2 style={{ fontSize: 16, marginBottom: 6 }}>Teams attendance in the past two months</h2>
         <p className="small" style={{ color: "var(--ink-3)", marginBottom: 14 }}>
-          Teams attendees from the past two months. Attendance does not subscribe
-          someone to email.
+          Attending a meeting doesn’t add anyone to the email list.
         </p>
         {recentAttendees.length === 0 ? (
           <p className="small" style={{ color: "var(--ink-3)" }}>
-            No Teams attendance records have been imported for this window.
+            No attendance records yet.
           </p>
         ) : (
           <table className="admin-table">
@@ -129,10 +123,6 @@ export default async function MembersPage() {
         <h2 style={{ fontSize: 16, marginBottom: 6 }}>
           Joined through the website
         </h2>
-        <p className="small" style={{ color: "var(--ink-3)", marginBottom: 14 }}>
-          These people used the website form and are also subscribed to Friday
-          updates.
-        </p>
         {members.length === 0 ? (
           <p className="small" style={{ color: "var(--ink-3)" }}>
             No one has joined through the website yet.

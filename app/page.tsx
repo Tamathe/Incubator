@@ -41,29 +41,29 @@ const STUDENT_STORIES = [
   {
     id: "philanthropy-outreach-site",
     chapterId: "chaelyn-build",
-    title: "Chaelyn built a site for her sorority.",
-    body: "Chaelyn McGuire wanted a way to organize outreach and raise money for survivors of domestic abuse. She built a website to help her sorority do both.",
+    title: "Chaelyn’s fundraising site",
+    body: "Chaelyn McGuire built a website to help her sorority organize outreach and raise money for survivors of domestic abuse.",
     media: "/media/studio-reel/03-chaelyn",
   },
   {
     id: "student-demo",
     chapterId: "andrew-demo",
-    title: "How do you show someone what a drone can do?",
-    body: "Andrew Peng brought one to a campus showcase. Here’s a look at his demo.",
+    title: "Andrew’s drone demo",
+    body: "Andrew Peng brought his drone to the student showcase.",
     media: "/media/story/10-andrew-peng-drone-demo",
   },
   {
     id: "socratic-tutor",
     chapterId: "hunter-tutor",
-    title: "A tutor that asks you to explain.",
-    body: "Hunter Colson, Matthew Bernard and Alex Dripchak built the Socratic Tutor. It answers a student’s question with another question to get them talking through their reasoning.",
+    title: "Socratic Tutor",
+    body: "Hunter Colson, Matthew Bernard and Alex Dripchak built a tutor that asks students to explain how they got their answer.",
     media: "/media/studio-reel/05-hunter",
   },
   {
     id: "vibe-coding-workshop",
     chapterId: "alex-workshop",
-    title: "Watch Alex code with AI.",
-    body: "In this recorded workshop, Alex Dripchak shows how he uses AI to write and test code.",
+    title: "Coding with AI",
+    body: "Alex Dripchak shows how he uses AI to write and test code.",
     media: "/media/story/07-alex-vibecoding",
   },
 ] as const;
@@ -96,14 +96,14 @@ export default function HomePage() {
                 variant="proof"
                 title={story.title}
                 body={story.body}
-                sourceCredit={work?.videoCredit ?? "Student work"}
+                sourceCredit={work?.videoCredit}
                 video={story.media + ".mp4"}
                 poster={story.media + ".jpg"}
                 primaryLink={work?.videoUrl ? {
                   href: work.videoUrl,
                   label: (work.videoLabel ?? "Watch on YouTube") + (work.videoDuration ? " (" + work.videoDuration + ")" : ""),
                   external: true,
-                } : { href: "/fridays#interest", label: "Share what you’re working on" }}
+                } : { href: "/fridays#interest", label: "Ask about the demo" }}
               />
             );
           })}
@@ -114,7 +114,7 @@ export default function HomePage() {
         <section className="studio-builds" id="work" aria-labelledby="builds-title">
           <div className="studio-shell studio-builds-intro">
             <div>
-              <h2 id="builds-title">Questions from past projects</h2>
+              <h2 id="builds-title">Past projects</h2>
             </div>
           </div>
 
@@ -144,7 +144,7 @@ export default function HomePage() {
 
           <div className="studio-shell studio-portfolio-link">
             <Link href="/projects">
-              Explore the projects <span aria-hidden="true">→</span>
+              All projects <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
@@ -154,8 +154,7 @@ export default function HomePage() {
           side="left"
           tone="final"
           variant="anchor"
-          title="Come to a Friday."
-          body="Bring something you’re working on, ask a question or just listen. Sign up for the Teams link and session updates."
+          title="Get the Friday emails"
           video="/media/story/01-student-presenter.mp4"
           poster="/media/story/01-student-presenter.jpg"
         >

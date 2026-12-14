@@ -16,8 +16,8 @@ export function springCalendar(sessionId: string | null, filename: string) {
       start: new Date(year, month - 1, day, 12, 0),
       end: new Date(year, month - 1, day, 12, 50),
       summary: session.title,
-      description: [session.description, names.length ? "Speakers: " + names.join(", ") : "AI Incubator", "Topics are working summaries.", "Details: https://ukyincubator.com/fridays#" + session.id, "Get the Teams link by email: https://ukyincubator.com/fridays#join"].join("\n"),
-      location: "Online on Microsoft Teams",
+      description: [session.description, names.length ? "Speakers: " + names.join(", ") : "AI Incubator", "Details: https://ukyincubator.com/fridays#" + session.id, "Get the Teams link by email: https://ukyincubator.com/fridays#join"].join("\n"),
+      location: "Microsoft Teams",
     };
   });
   return new Response(buildIcsCalendar(events), { headers: {

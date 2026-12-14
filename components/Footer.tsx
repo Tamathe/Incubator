@@ -22,14 +22,14 @@ export default function Footer() {
             </Link>
           </div>
           <div>
-            <h2>Explore</h2>
+            <h2>AI Incubator</h2>
             <ul>
-              <li><Link href="/#work">Project questions</Link></li>
+              <li><Link href="/#student-work">Student work</Link></li>
               <li><Link href="/projects">Projects</Link></li>
               <li><Link href="/fridays">Fridays</Link></li>
               <li><Link href="/sessions">Sessions</Link></li>
               <li><Link href="/fridays#join">Join the Incubator</Link></li>
-              <li><Link href="/fridays#interest">Bring a question</Link></li>
+              <li><Link href="/fridays#interest">Ask a question</Link></li>
               <li><Link href="/speak">Speak on a Friday</Link></li>
               <li><Link href="/privacy">Privacy and contact</Link></li>
             </ul>

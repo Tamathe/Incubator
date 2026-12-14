@@ -67,7 +67,7 @@ export default function CommercialPlayer() {
         <h2 id="commercial-title" className="studio-visually-hidden">
           AI Incubator film
         </h2>
-        <p className="studio-film-note">From the Incubator showcase. <a href="/fridays">See the current schedule</a>. <a href="/media/incubator-commercial-transcript.txt">Read the transcript</a>.</p>
+        <p className="studio-film-note"><a href="/media/incubator-commercial-transcript.txt">Film transcript</a> · <a href="/fridays">Friday schedule</a></p>
         <button
           type="button"
           className="studio-commercial-close"

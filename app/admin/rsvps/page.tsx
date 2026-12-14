@@ -42,7 +42,7 @@ export default async function RsvpsPage({ searchParams }: PageProps) {
 
       {grouped.size === 0 ? (
         <p className="small" style={{ color: "var(--ink-3)" }}>
-          No RSVPs yet. The form is live on <code>/join</code>.
+          {filter === "unreviewed" ? "No unreviewed RSVPs." : "No RSVPs yet."}
         </p>
       ) : (
         Array.from(grouped.entries()).map(([dateIso, rows]) => (

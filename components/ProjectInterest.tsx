@@ -29,14 +29,14 @@ export default function ProjectInterest({ projectName }: { projectName?: string 
   }
 
   if (status === "saved") return (
-    <p role="status">Thanks. The organizers have your question. No meeting date or project role has been reserved.</p>
+    <p role="status">The organizers received your question.</p>
   );
   return (
     <form className={styles.form} onSubmit={submit}>
       <label>Your name<input required name="name" autoComplete="name" pattern=".*\S.*" maxLength={200} /></label>
       <label>Email<input required name="email" type="email" autoComplete="email" maxLength={254} /></label>
       <input name="website" className="form-honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <label htmlFor="pitch-problem">What would you like to ask or try?
+      <label htmlFor="pitch-problem">Your question or project idea
         <textarea id="pitch-problem" name="problem" rows={4} required maxLength={2000}
           defaultValue={projectName ? "I’d like to ask about " + projectName + ". " : ""}
           onInput={(event) => event.currentTarget.setCustomValidity(event.currentTarget.value.trim() ? "" : "Please enter a question.")} />
